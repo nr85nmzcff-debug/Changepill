@@ -1,0 +1,1298 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Changepill</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#08090a;
+ --panel:#121518;
+ --panel2:#1b2024;
+ --yellow:#c9a227;
+ --yellow-dark:#4f3f0a;
+ --yellow-glow:#c9a22755;
+ --white:#f4f5f6;
+ --line:rgba(201,162,39,.35);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--white);
+  font-family:Manrope,sans-serif;
+  overflow-x:hidden;
+  position:relative;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background:repeating-linear-gradient(
+    -45deg,
+    #0a0b0d,
+    #0a0b0d 14px,
+    #121417 14px,
+    #121417 28px
+  );
+  opacity:.85;
+}
+button{font:inherit;cursor:pointer}
+.hidden{display:none!important}
+
+header{
+  height:76px;
+  padding:0 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--line);
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(8,9,10,.96);
+  backdrop-filter:blur(12px);
+}
+.brand{font:500 27px Oswald;letter-spacing:2px}
+.brand span{color:var(--yellow)}
+.header-right{display:flex;align-items:center;gap:14px}
+
+.cart-btn{
+  position:relative;
+  border:1px solid var(--yellow);
+  color:var(--yellow);
+  background:transparent;
+  padding:10px 16px;
+  font-size:10px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  transition:.3s;
+  font-weight:700;
+}
+.cart-btn:hover{
+  background:var(--yellow);
+  color:#08090a;
+}
+.cart-count{
+  position:absolute;
+  top:-8px;
+  right:-8px;
+  background:var(--yellow);
+  color:#08090a;
+  border-radius:50%;
+  min-width:18px;
+  height:18px;
+  font-size:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0 4px;
+  font-weight:800;
+}
+
+.hero{
+  text-align:center;
+  padding:85px 20px 65px;
+  background:linear-gradient(180deg,#151200,#08090a);
+  border-bottom:1px solid var(--line);
+}
+.hero-label{
+  font-size:10px;
+  letter-spacing:5px;
+  color:var(--yellow);
+}
+.hero h1{
+  font:500 clamp(40px,7vw,68px) Oswald;
+  letter-spacing:3px;
+  margin:16px 0;
+}
+
+.container{width:min(1120px,90%);margin:auto}
+.section-heading{margin:55px 0 28px}
+.section-heading small{
+  color:var(--yellow);
+  letter-spacing:3px;
+  font-size:10px;
+  font-weight:800;
+}
+.section-heading h2{
+  font:500 34px Oswald;
+  margin:8px 0;
+  letter-spacing:1px;
+}
+
+.category-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin-bottom:75px;
+}
+.category-card{
+  min-height:155px;
+  padding:24px;
+  text-align:left;
+  color:white;
+  background:linear-gradient(145deg,#1c1808,#0a0800);
+  border:1px solid var(--line);
+  position:relative;
+  transition:.25s;
+  width:100%;
+}
+.category-card:hover{
+  border-color:var(--yellow);
+  transform:translateY(-4px);
+  box-shadow:0 5px 15px var(--yellow-glow);
+}
+.category-number{
+  font:13px Oswald;
+  color:var(--yellow);
+  letter-spacing:3px;
+}
+.category-name{
+  display:block;
+  font:25px Oswald;
+  margin-top:17px;
+}
+.category-count{
+  display:block;
+  font-size:10px;
+  color:#858d94;
+  margin-top:7px;
+}
+.category-arrow{
+  position:absolute;
+  right:22px;
+  bottom:20px;
+  color:var(--yellow);
+  font-size:22px;
+}
+
+.back-btn{
+  padding:11px 17px;
+  background:transparent;
+  border:1px solid var(--yellow-dark);
+  color:var(--yellow);
+  font-size:11px;
+  letter-spacing:1px;
+  margin-bottom:25px;
+  transition:.3s;
+}
+.back-btn:hover{
+  background:var(--yellow);
+  color:#08090a;
+}
+
+.products-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
+}
+.product-card{
+  padding:16px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  transition:.2s;
+  display:flex;
+  flex-direction:column;
+  position:relative;
+  overflow:hidden;
+  min-height:160px;
+  cursor:pointer;
+}
+.product-card::before,
+.product-card::after{
+  content:"";
+  position:absolute;
+  width:60px;
+  height:60px;
+  background:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.4'/%3E%3C/svg%3E");
+  pointer-events:none;
+  opacity:0.15;
+  filter:contrast(200%) drop-shadow(0 0 2px yellow);
+  z-index:1;
+}
+.product-card::before{top:-10px;left:-10px;transform:rotate(45deg)}
+.product-card::after{bottom:-10px;right:-10px;transform:rotate(-135deg)}
+.product-card:hover{
+  border-color:var(--yellow);
+  transform:translateY(-3px);
+  box-shadow:0 5px 15px var(--yellow-glow);
+}
+.product-name{
+  display:block;
+  padding:5px 0 10px;
+  font:19px Oswald;
+  min-height:50px;
+  z-index:2;
+}
+.product-type{
+  font-size:11px;
+  color:#858d94;
+  margin-bottom:15px;
+  z-index:2;
+}
+.product-price{
+  font:19px Oswald;
+  color:var(--yellow);
+  margin-top:auto;
+  z-index:2;
+}
+
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:100;
+  background:rgba(0,0,0,.9);
+  padding:20px;
+  overflow-y:auto;
+  align-items:center;
+  justify-content:center;
+}
+.modal.active{display:flex}
+.modal-content{
+  width:min(600px,100%);
+  background:#111619;
+  border:1px solid var(--yellow-dark);
+  padding:30px;
+  position:relative;
+  margin:auto;
+  box-shadow:0 0 40px rgba(201,162,39,.15);
+}
+.close-modal{
+  position:absolute;
+  right:17px;
+  top:10px;
+  background:none;
+  border:0;
+  color:var(--yellow);
+  font-size:30px;
+}
+.close-modal:hover{color:white}
+.modal-title{
+  font:32px Oswald;
+  margin:0 35px 10px 0;
+  color:var(--white);
+}
+.detail-label{
+  font-size:10px;
+  color:var(--yellow);
+  letter-spacing:2px;
+  margin:22px 0 10px;
+  text-transform:uppercase;
+  font-weight:800;
+}
+.modal-description{
+  font-size:13px;
+  line-height:1.9;
+  color:#b5bbc0;
+  white-space:pre-wrap;
+}
+.volume-buttons{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+}
+.choice-btn{
+  padding:11px 16px;
+  background:#1c2226;
+  border:1px solid #485159;
+  color:#e0e3e5;
+  font-size:12px;
+  transition:.2s;
+}
+.choice-btn.active,
+.choice-btn:hover{
+  background:var(--yellow);
+  color:#08090a;
+  border-color:var(--yellow);
+}
+.price-display{
+  font:27px Oswald;
+  margin:25px 0 15px;
+  color:var(--white);
+}
+.modal-contact{
+  display:block;
+  text-align:center;
+  text-decoration:none;
+  background:var(--yellow);
+  color:#08090a;
+  padding:15px;
+  margin-top:15px;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:2px;
+  transition:.3s;
+}
+.modal-contact:hover{background:var(--white)}
+
+.cart-page{
+  padding:60px 20px 80px;
+  min-height:70vh;
+}
+.cart-wrap{
+  width:min(900px,100%);
+  margin:auto;
+}
+.cart-page-title{
+  font:600 clamp(32px,5vw,50px) Oswald;
+  margin:0 0 10px;
+  letter-spacing:2px;
+}
+.cart-page-title span{color:var(--yellow)}
+.cart-page-sub{
+  color:#a5abb0;
+  font-size:13px;
+  margin-bottom:35px;
+}
+.cart-empty{
+  text-align:center;
+  color:#858d94;
+  font-size:14px;
+  padding:60px 20px;
+  border:1px dashed var(--yellow-dark);
+  margin-top:20px;
+}
+.cart-list{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.cart-item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  padding:18px 20px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  position:relative;
+  transition:.2s;
+}
+.cart-item:hover{border-color:var(--yellow)}
+.cart-item-info{flex:1;min-width:0}
+.cart-item-name{
+  color:var(--white);
+  font-size:16px;
+  font-weight:700;
+  font-family:Oswald,sans-serif;
+  letter-spacing:.5px;
+  text-transform:uppercase;
+}
+.cart-item-meta{
+  color:#858d94;
+  font-size:11px;
+  letter-spacing:1px;
+  margin-top:4px;
+}
+.cart-qty{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  border:1px solid var(--yellow-dark);
+  padding:4px 8px;
+}
+.cart-qty button{
+  background:transparent;
+  border:0;
+  color:var(--yellow);
+  font-size:16px;
+  font-weight:800;
+  width:22px;
+  height:22px;
+  line-height:1;
+}
+.cart-qty button:hover{color:var(--white)}
+.cart-qty span{
+  color:var(--white);
+  font-size:13px;
+  min-width:20px;
+  text-align:center;
+}
+.cart-item-price{
+  color:var(--white);
+  font-size:16px;
+  font-weight:700;
+  min-width:90px;
+  text-align:right;
+  font-family:Oswald,sans-serif;
+}
+.cart-remove{
+  background:transparent;
+  border:1px solid var(--yellow-dark);
+  color:var(--yellow);
+  width:32px;
+  height:32px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:16px;
+  transition:.3s;
+}
+.cart-remove:hover{
+  background:var(--yellow);
+  color:#08090a;
+}
+.cart-total-box{
+  margin-top:30px;
+  padding:22px 25px;
+  background:linear-gradient(145deg,#1c1808,#0a0800);
+  border:1px solid var(--yellow);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  box-shadow:0 0 25px rgba(201,162,39,.15);
+}
+.cart-total-label{
+  font-size:11px;
+  letter-spacing:3px;
+  color:var(--yellow);
+  text-transform:uppercase;
+  font-weight:800;
+}
+.cart-total-value{
+  font:600 28px Oswald;
+  color:var(--white);
+}
+
+.checkout-section{
+  margin-top:45px;
+  padding-top:35px;
+  border-top:1px solid var(--line);
+}
+.checkout-title{
+  font:600 22px Oswald;
+  margin:0 0 22px;
+  letter-spacing:1px;
+  color:var(--white);
+  text-transform:uppercase;
+}
+.form-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+}
+.form-field{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.form-field.full{grid-column:1 / -1}
+.form-field label{
+  color:var(--yellow);
+  font-size:10px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  font-weight:800;
+}
+.form-field input{
+  background:var(--panel);
+  border:1px solid var(--line);
+  color:var(--white);
+  padding:12px 14px;
+  font:inherit;
+  font-size:13px;
+  outline:none;
+  transition:.2s;
+}
+.form-field input:focus{
+  border-color:var(--yellow);
+  box-shadow:0 0 0 2px var(--yellow-glow);
+}
+.form-field.error input{border-color:#d33}
+.form-error{
+  color:#d33;
+  font-size:11px;
+  min-height:14px;
+}
+
+.payment-title{
+  color:var(--yellow);
+  font-size:10px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  font-weight:800;
+  margin:22px 0 10px;
+}
+.payment-buttons{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.payment-btn{
+  padding:16px 20px;
+  background:var(--panel);
+  border:1px solid var(--yellow-dark);
+  color:var(--white);
+  font-size:12px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  font-weight:700;
+  transition:.25s;
+  text-align:center;
+}
+.payment-btn:hover{border-color:var(--yellow)}
+.payment-btn.active{
+  background:var(--yellow);
+  color:#08090a;
+  border-color:var(--yellow);
+  box-shadow:0 0 20px var(--yellow-glow);
+}
+
+.delivery-title{
+  color:var(--yellow);
+  font-size:10px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  font-weight:800;
+  margin:22px 0 10px;
+}
+.delivery-buttons{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.delivery-btn{
+  padding:16px 20px;
+  background:var(--panel);
+  border:1px solid var(--yellow-dark);
+  color:var(--white);
+  font-size:12px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  font-weight:700;
+  transition:.25s;
+  text-align:center;
+}
+.delivery-btn:hover{border-color:var(--yellow)}
+.delivery-btn.active{
+  background:var(--yellow);
+  color:#08090a;
+  border-color:var(--yellow);
+  box-shadow:0 0 20px var(--yellow-glow);
+}
+
+.checkout-submit{
+  margin-top:25px;
+  width:100%;
+  padding:18px;
+  background:var(--yellow);
+  color:#08090a;
+  border:1px solid var(--yellow);
+  font-size:12px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  font-weight:800;
+  transition:.3s;
+}
+.checkout-submit:hover{
+  background:transparent;
+  color:var(--white);
+  box-shadow:0 0 25px var(--yellow-glow);
+}
+
+footer{
+  text-align:center;
+  padding:25px;
+  border-top:1px solid var(--line);
+  color:var(--yellow);
+  font-size:10px;
+  letter-spacing:1px;
+}
+
+@media(max-width:700px){
+  header{padding:0 5%;flex-wrap:wrap;height:auto;min-height:76px;gap:10px;padding-top:10px;padding-bottom:10px}
+  .category-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .category-card{min-height:135px;padding:17px}
+  .category-name{font-size:21px}
+  .products-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .product-card{padding:12px}
+  .product-name{font-size:16px;min-height:40px}
+  .hero{padding:65px 20px 50px}
+  .modal-content{padding:20px}
+  .form-grid{grid-template-columns:1fr}
+  .payment-buttons{grid-template-columns:1fr}
+  .delivery-buttons{grid-template-columns:1fr}
+  .cart-item{flex-wrap:wrap}
+  .cart-item-price{min-width:auto;text-align:left;width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">Change<span>pill</span></div>
+  <div class="header-right">
+    <button type="button" class="cart-btn" onclick="openCart()">
+      <span>КОРЗИНА</span>
+      <span class="cart-count" id="cartCountHeader">0</span>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-label">OFFICIAL CATALOG</div>
+  <h1>CHANGEPILL</h1>
+</section>
+
+<main class="container">
+  <section id="categoriesSection">
+    <div class="section-heading">
+      <small>01 / КАТАЛОГ</small>
+      <h2>НАШИ КАТЕГОРИИ</h2>
+    </div>
+    <div class="category-grid" id="categoryGrid"></div>
+  </section>
+
+  <section id="productsSection" class="hidden">
+    <button class="back-btn" onclick="backToCategories()">← НАЗАД К КАТЕГОРИЯМ</button>
+    <div class="section-heading">
+      <small>02 / КАТЕГОРИЯ</small>
+      <h2 id="productsHeading"></h2>
+    </div>
+    <div class="products-grid" id="productsGrid"></div>
+  </section>
+</main>
+
+<section id="cartSection" class="cart-page hidden">
+  <div class="cart-wrap">
+    <button class="back-btn" onclick="backFromCart()">← НАЗАД</button>
+    <h1 class="cart-page-title"><span>ВАША</span> КОРЗИНА.</h1>
+    <p class="cart-page-sub">Проверьте товары и заполните данные доставки, чтобы оформить заказ.</p>
+
+    <div id="cartEmpty" class="cart-empty">Корзина пуста.</div>
+
+    <div id="cartContent" class="hidden">
+      <div class="cart-list" id="cartList"></div>
+
+      <div class="cart-total-box">
+        <span class="cart-total-label">ИТОГО</span>
+        <span class="cart-total-value" id="cartTotalValue">0</span>
+      </div>
+
+      <div class="checkout-section">
+        <h2 class="checkout-title">ДАННЫЕ ДОСТАВКИ</h2>
+
+        <div class="form-grid">
+          <div class="form-field full" id="fieldName">
+            <label>ФИО</label>
+            <input type="text" id="inputName">
+            <div class="form-error" id="errName"></div>
+          </div>
+
+          <div class="form-field" id="fieldPhone">
+            <label>НОМЕР ТЕЛЕФОНА</label>
+            <input type="tel" id="inputPhone">
+            <div class="form-error" id="errPhone"></div>
+          </div>
+
+          <div class="form-field" id="fieldCity">
+            <label>ГОРОД</label>
+            <input type="text" id="inputCity">
+            <div class="form-error" id="errCity"></div>
+          </div>
+
+          <div class="form-field full" id="fieldIndex">
+            <label>ИНДЕКС</label>
+            <input type="text" id="inputIndex">
+            <div class="form-error" id="errIndex"></div>
+          </div>
+
+          <div class="form-field full" id="fieldAddress">
+            <label id="addressLabel">АДРЕС</label>
+            <input type="text" id="inputAddress">
+            <div class="form-error" id="errAddress"></div>
+          </div>
+        </div>
+
+        <div class="payment-title">СПОСОБ ОПЛАТЫ</div>
+        <div class="payment-buttons">
+          <button type="button" class="payment-btn" id="payBank" onclick="setPayment('bank')">ПЕРЕВОД</button>
+          <button type="button" class="payment-btn" id="payCrypto" onclick="setPayment('crypto')">КРИПТА</button>
+        </div>
+
+        <div class="delivery-title">ДОСТАВКА</div>
+        <div class="delivery-buttons">
+          <button type="button" class="delivery-btn" id="delSdek" onclick="setDelivery('sdek')">СДЭК</button>
+          <button type="button" class="delivery-btn" id="delPost" onclick="setDelivery('post')">ПОЧТА РОССИИ</button>
+        </div>
+
+        <button class="checkout-submit" onclick="submitOrder()">ОФОРМИТЬ ЗАКАЗ</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>CHANGEPILL © 2026</footer>
+
+<div class="modal" id="productModal">
+  <div class="modal-content">
+    <button class="close-modal" onclick="closeModal()">×</button>
+    <h2 class="modal-title" id="modalTitle"></h2>
+    <div class="detail-label">Описание</div>
+    <div class="modal-description" id="modalDescription"></div>
+    <div class="detail-label">Объём / фасовка</div>
+    <div class="volume-buttons" id="volumeButtons"></div>
+    <div class="price-display" id="priceDisplay"></div>
+    <button type="button" class="modal-contact" onclick="addCurrentToCart()">В КОРЗИНУ</button>
+  </div>
+</div>
+
+<script>
+const catalog = [
+  {
+    name: "ЭКСКЛЮЗИВ / ЭКСПЕРИМЕНТАЛКИ / РАЗНОЕ",
+    products: [
+      {
+        name: "Aqualyx Full Kit",
+        description: "Липолитический препарат для расщепления жировых отложений. Готовая форма для точного введения.",
+        variants: [{ vol: "8мл/10штук", price: 25900 }, { vol: "8мл/1штука", price: 4900 }]
+      },
+      {
+        name: "LipoVela",
+        description: "Липолитик для расщепления жира. Экономичная альтернатива для корректировки локальных зон.",
+        variants: [{ vol: "10мл/10штук", price: 13500 }, { vol: "10мл/1штука", price: 4000 }]
+      },
+      {
+        name: "Эрдафитиниб в капсулах",
+        description: "Селективный ингибитор FGFR. Капсульная форма для удобного дозирования.",
+        variants: [{ vol: "4мг/30штук", price: 5700 }]
+      },
+      {
+        name: "Эрдафитиниб порошок",
+        description: "Порошковая форма эрдафитиниба для лабораторных целей.",
+        variants: [{ vol: "1г", price: 9000 }, { vol: "500мг", price: 5000 }]
+      },
+      {
+        name: "Абалопаратид",
+        description: "Аналог PTHrP. Стимулирует костную ткань.",
+        variants: [{ vol: "10мг", price: 4800 }, { vol: "20мг", price: 6400 }, { vol: "30мг", price: 8600 }, { vol: "50мг", price: 14000 }, { vol: "100мг", price: 27000 }]
+      },
+      {
+        name: "KY-19382",
+        description: "Активатор Wnt-пути. Поддерживает регенерацию тканей.",
+        variants: [{ vol: "500мг", price: 13000 }, { vol: "1г", price: 24000 }]
+      },
+      {
+        name: "Севеламер",
+        description: "Фосфат-биндер. Связывает фосфор в кишечнике.",
+        variants: [{ vol: "400мг/50штук", price: 3200 }, { vol: "800мг/50штук", price: 4000 }]
+      },
+      {
+        name: "Тамоксифен",
+        description: "Модулятор эстрогеновых рецепторов.",
+        variants: [{ vol: "10мг/100штук", price: 2500 }]
+      },
+      {
+        name: "Анастрозол",
+        description: "Ингибитор ароматазы.",
+        variants: [{ vol: "1мг/100штук", price: 2700 }]
+      },
+      {
+        name: "Экземестан",
+        description: "Стероидный ингибитор ароматазы.",
+        variants: [{ vol: "25мг/100штук", price: 4000 }]
+      },
+      {
+        name: "Летрозол",
+        description: "Ингибитор ароматазы.",
+        variants: [{ vol: "2.5мг/100штук", price: 2800 }]
+      }
+    ]
+  },
+  {
+    name: "ОРАЛЬНЫЕ ПРЕПАРАТЫ / САРМЫ / И ДРУГОЕ",
+    products: [
+      { name: "Clenbuterol", description: "Препарат для повышения метаболизма.", variants: [{ vol: "40мкг/100штук", price: 2000 }] },
+      { name: "Кломифен (Кломид)", description: "Модулятор эстрогеновых рецепторов.", variants: [{ vol: "50мг/100штук", price: 3300 }] },
+      { name: "Fluoxymesterone (Халотестин)", description: "Оральный препарат.", variants: [{ vol: "10мг/100штук", price: 8100 }] },
+      { name: "Dianabol", description: "Оральный препарат для набора массы.", variants: [{ vol: "10мг/100штук", price: 2800 }, { vol: "20мг/100штук", price: 3900 }, { vol: "50мг/100штук", price: 4800 }] },
+      { name: "Masterolone (Proviron)", description: "Оральный препарат.", variants: [{ vol: "10мг/100штук", price: 4000 }, { vol: "25мг/100штук", price: 5600 }] },
+      { name: "Methenolone Acetate (Primo)", description: "Оральный препарат.", variants: [{ vol: "10мг/100штук", price: 5000 }, { vol: "25мг/100штук", price: 9100 }, { vol: "50мг/100штук", price: 15000 }] },
+      { name: "Superdrol", description: "Оральный препарат.", variants: [{ vol: "10мг/100штук", price: 3400 }] },
+      { name: "Т3", description: "Гормон щитовидной железы.", variants: [{ vol: "25мкг/100штук", price: 2200 }, { vol: "40мкг/100штук", price: 2800 }] },
+      { name: "Т4", description: "Гормон щитовидной железы.", variants: [{ vol: "40мкг/100штук", price: 2500 }] },
+      { name: "Anavar (Оксандролон)", description: "Оральный препарат.", variants: [{ vol: "10мг/100штук", price: 3100 }, { vol: "25мг/100штук", price: 4700 }, { vol: "50мг/100штук", price: 7600 }] },
+      { name: "Anadrol (Oxymetholone)", description: "Оральный препарат.", variants: [{ vol: "50мг/100штук", price: 4800 }] },
+      { name: "Winstrol (Stanozolol)", description: "Оральный препарат.", variants: [{ vol: "10мг/100штук", price: 2500 }, { vol: "25мг/100штук", price: 4000 }, { vol: "50мг/100штук", price: 4800 }] },
+      { name: "Turinabol", description: "Оральный препарат.", variants: [{ vol: "10мг/100штук", price: 3600 }, { vol: "25мг/100штук", price: 4800 }, { vol: "50мг/100штук", price: 8700 }] },
+      { name: "DHB (1-Test)", description: "Оральный препарат.", variants: [{ vol: "10мг/100штук", price: 4800 }] },
+      { name: "Salbutamol", description: "Оральный препарат.", variants: [{ vol: "20мг/100штук", price: 2900 }] },
+      { name: "Methylstenbolone", description: "Оральный препарат.", variants: [{ vol: "10мг/100штук", price: 6000 }] },
+      { name: "Tesofensine", description: "Оральный препарат.", variants: [{ vol: "500мкг/100штук", price: 5600 }] },
+      { name: "Ligandrol (LGD-4033)", description: "САРМ.", variants: [{ vol: "10мг/100штук", price: 4500 }] },
+      { name: "MK-677 (Ibutamoren)", description: "САРМ.", variants: [{ vol: "10мг/100штук", price: 4500 }] },
+      { name: "SR9009", description: "САРМ.", variants: [{ vol: "10мг/100штук", price: 4800 }] },
+      { name: "RAD140", description: "САРМ.", variants: [{ vol: "10мг/100штук", price: 5400 }] },
+      { name: "Ostarine (MK-2866)", description: "САРМ.", variants: [{ vol: "25мг/100штук", price: 4000 }] },
+      { name: "Andarine S4", description: "САРМ.", variants: [{ vol: "25мг/100штук", price: 4800 }] },
+      { name: "Cardarine (GW-501516)", description: "САРМ.", variants: [{ vol: "10мг/100штук", price: 3900 }] },
+      { name: "YK11", description: "САРМ.", variants: [{ vol: "10мг/100штук", price: 7400 }] },
+      { name: "17a-Methyl-1-testosterone (M1T)", description: "Оральный препарат.", variants: [{ vol: "10мг/100штук", price: 4200 }] },
+      { name: "Prednisone", description: "Оральный препарат.", variants: [{ vol: "10мг/100штук", price: 3500 }] },
+      { name: "DNP капсулы", description: "Оральный препарат.", variants: [{ vol: "200мг/50штук", price: 6300 }] },
+      { name: "BPC-157 капсулы", description: "Пептид в капсулах.", variants: [{ vol: "500мкг/60штук", price: 5900 }, { vol: "500мкг/100штук", price: 6300 }] },
+      { name: "Semaglutide капсулы", description: "Агонист GLP-1 в капсулах.", variants: [{ vol: "500мкг/25штук", price: 3500 }, { vol: "3мг/25штук", price: 5500 }, { vol: "7мг/25штук", price: 8500 }] },
+      { name: "Tirzepatide капсулы", description: "Агонист GIP/GLP-1 в капсулах.", variants: [{ vol: "500мкг/25штук", price: 3500 }] },
+      { name: "5-amino-1mq капсулы", description: "Соединение для метаболизма.", variants: [{ vol: "50мг/25штук", price: 4900 }] },
+      { name: "Enclomiphene (Андроксал)", description: "Модулятор эстрогеновых рецепторов.", variants: [{ vol: "25мг/100", price: 8600 }] },
+      { name: "SLU-PP-332", description: "Соединение для метаболизма.", variants: [{ vol: "250мкг/100штук", price: 3100 }, { vol: "500мкг/100штук", price: 3500 }, { vol: "1000мкг/100штук", price: 4000 }, { vol: "5мг/100штук", price: 5800 }, { vol: "20мг/100штук", price: 8500 }, { vol: "50мг/100штук", price: 12700 }, { vol: "100мг/100штук", price: 13700 }] },
+      { name: "KPV", description: "Пептид в капсулах.", variants: [{ vol: "500мкг/100штук", price: 5900 }] },
+      { name: "BPC-157 500мг + TB500 500мг", description: "Комбинация пептидов в капсулах.", variants: [{ vol: "1000мкг/100штук", price: 14500 }] },
+      { name: "Methylene Blue", description: "Соединение для исследований.", variants: [{ vol: "20мг/100штук", price: 3100 }] },
+      { name: "BAM15 капсулы", description: "Соединение для метаболизма.", variants: [{ vol: "50мг/60штук", price: 9500 }] },
+      { name: "TB500 капсулы", description: "Пептид в капсулах.", variants: [{ vol: "500мкг/100штук", price: 9300 }] },
+      { name: "Dapoxetine", description: "Оральный препарат.", variants: [{ vol: "500мкг/100штук", price: 4000 }] },
+      { name: "Тестостероновый гель", description: "Гель для наружного применения.", variants: [{ vol: "5мг 1%", price: 1200 }] }
+    ]
+  },
+  {
+    name: "ПЕПТИДЫ",
+    products: [
+      { name: "Semaglutide", description: "Агонист GLP-1.", variants: [{ vol: "2мг/10", price: 4300 }, { vol: "5мг/10", price: 4800 }, { vol: "10мг/10", price: 5900 }, { vol: "15мг/10", price: 6900 }, { vol: "20мг/10", price: 7900 }, { vol: "30мг/10", price: 8700 }] },
+      { name: "Tirzepatide", description: "Агонист GIP/GLP-1.", variants: [{ vol: "5мг/10", price: 5100 }, { vol: "10мг/10", price: 5500 }, { vol: "15мг/10", price: 7000 }, { vol: "20мг/10", price: 8300 }, { vol: "30мг/10", price: 9000 }, { vol: "40мг/10", price: 12800 }, { vol: "50мг/10", price: 15300 }, { vol: "60мг/10", price: 16600 }, { vol: "70мг/11", price: 20300 }, { vol: "80мг/11", price: 21600 }, { vol: "90мг/11", price: 24500 }, { vol: "100мг/11", price: 25300 }, { vol: "110мг/12", price: 27800 }, { vol: "120мг/10", price: 28500 }] },
+      { name: "Retatrutide", description: "Тройной агонист.", variants: [{ vol: "5мг/10", price: 5800 }, { vol: "10мг/10", price: 6600 }, { vol: "15мг/10", price: 9600 }, { vol: "20мг/10", price: 10000 }, { vol: "30мг/10", price: 15300 }, { vol: "40мг/10", price: 18700 }, { vol: "50мг/10", price: 21200 }, { vol: "60мг/10", price: 23700 }] },
+      { name: "Cagrilintide", description: "Амилиновый аналог.", variants: [{ vol: "5мг/10", price: 9800 }, { vol: "10мг/10", price: 15800 }, { vol: "20мг/10", price: 22100 }] },
+      { name: "Cagrilintide 5мг + Semaglutide 5мг", description: "Комбинация.", variants: [{ vol: "10мг/10", price: 16200 }] },
+      { name: "Cagrilintide 5мг + Retatrutide 5мг", description: "Комбинация.", variants: [{ vol: "10мг/10", price: 15300 }] },
+      { name: "Mazdutide", description: "Агонист GLP-1/глюкагона.", variants: [{ vol: "5мг/10", price: 12000 }, { vol: "10мг/10", price: 19500 }] },
+      { name: "Survodutide", description: "Агонист GLP-1/глюкагона.", variants: [{ vol: "10мг/10", price: 24500 }] },
+      { name: "Liraglutide", description: "Агонист GLP-1.", variants: [{ vol: "5мг/10", price: 18200 }, { vol: "10мг/10", price: 19800 }] },
+      { name: "GLP-1", description: "Пептид.", variants: [{ vol: "5мг/10", price: 11200 }] },
+      { name: "BPC-157", description: "Пептид для восстановления.", variants: [{ vol: "5мг/10", price: 5000 }, { vol: "10мг/10", price: 5800 }, { vol: "20мг/10", price: 11200 }] },
+      { name: "BPC-157 5мг + TB500 5мг", description: "Комбинация.", variants: [{ vol: "10мг/10", price: 9500 }] },
+      { name: "BPC-157 10мг + TB500 10мг", description: "Комбинация.", variants: [{ vol: "20мг/10", price: 16600 }] },
+      { name: "TB500", description: "Пептид.", variants: [{ vol: "2мг/10", price: 5600 }, { vol: "5мг/10", price: 7000 }, { vol: "10мг/10", price: 9900 }, { vol: "20мг/10", price: 23600 }] },
+      { name: "TB500 FRAG", description: "Фрагмент пептида.", variants: [{ vol: "10мг/10", price: 8700 }] },
+      { name: "GHK-CU", description: "Медный пептид.", variants: [{ vol: "50мг/10", price: 4100 }, { vol: "100мг/10", price: 5100 }] },
+      { name: "GHK basik", description: "Медный пептид.", variants: [{ vol: "50мг/10", price: 5400 }] },
+      { name: "AHK-CU", description: "Медный пептид.", variants: [{ vol: "100мг/10", price: 7600 }] },
+      { name: "Glow", description: "BPC-157 10мг + GHK-CU 50мг + TB500 10мг.", variants: [{ vol: "70мг/10", price: 18700 }] },
+      { name: "Klow", description: "BPC-157 10мг + GHK-CU 50мг + TB500 10мг + KPV 10мг.", variants: [{ vol: "80мг/10", price: 22000 }] },
+      { name: "CJC-1295 (NO DAC)", description: "Аналог GRF.", variants: [{ vol: "2мг/10", price: 5400 }, { vol: "5мг/10", price: 5900 }, { vol: "10мг/10", price: 13300 }] },
+      { name: "CJC-1295 (NO DAC) 5мг + Ipamorelin 5мг", description: "Комбинация.", variants: [{ vol: "10мг/10", price: 9900 }] },
+      { name: "CJC-1295 (NO DAC) 10мг + Ipamorelin 10мг", description: "Комбинация.", variants: [{ vol: "20мг/10", price: 17400 }] },
+      { name: "CJC-1295 (DAC)", description: "Аналог GRF.", variants: [{ vol: "2мг/10", price: 9500 }, { vol: "5мг/10", price: 16200 }, { vol: "10мг/10", price: 30300 }] },
+      { name: "GHRP-2", description: "Агонист грелиновых рецепторов.", variants: [{ vol: "5мг/10", price: 4200 }, { vol: "10мг/10", price: 6500 }] },
+      { name: "GHRP-6", description: "Агонист грелиновых рецепторов.", variants: [{ vol: "5мг/10", price: 4200 }, { vol: "10мг/10", price: 6500 }] },
+      { name: "Ipamorelin", description: "Агонист грелиновых рецепторов.", variants: [{ vol: "2мг/10", price: 4200 }, { vol: "5мг/10", price: 4600 }, { vol: "10мг/10", price: 7000 }] },
+      { name: "Hexarelin", description: "Пептид.", variants: [{ vol: "2мг/10", price: 6600 }, { vol: "5мг/10", price: 9000 }, { vol: "10мг/10", price: 15300 }] },
+      { name: "Sermorelin", description: "Аналог GRF.", variants: [{ vol: "2мг/10", price: 5100 }, { vol: "5мг/10", price: 8700 }, { vol: "10мг/10", price: 13700 }] },
+      { name: "Tesamorelin", description: "Аналог GRF.", variants: [{ vol: "2мг/10", price: 6500 }, { vol: "5мг/10", price: 10400 }, { vol: "10мг/10", price: 13300 }, { vol: "20мг/10", price: 27800 }] },
+      { name: "Tesamorelin 12мг + Ipamorelin 6мг", description: "Комбинация.", variants: [{ vol: "18мг/10", price: 22000 }] },
+      { name: "MGF", description: "Пептид.", variants: [{ vol: "2мг/10", price: 5590 }] },
+      { name: "PEG MGF", description: "Пептид.", variants: [{ vol: "2мг/10", price: 9800 }] },
+      { name: "HGH FRAGMENT", description: "Фрагмент гормона роста.", variants: [{ vol: "2мг/10", price: 6500 }, { vol: "5мг/10", price: 10400 }, { vol: "10мг/10", price: 16600 }] },
+      { name: "ACE-031", description: "Пептид.", variants: [{ vol: "1мг/10", price: 7000 }, { vol: "5мг/10", price: 16600 }] },
+      { name: "AICAR", description: "Соединение.", variants: [{ vol: "50мг/10", price: 7400 }] },
+      { name: "Adipotide", description: "Пептид.", variants: [{ vol: "2мг/10", price: 9500 }, { vol: "5мг/10", price: 18200 }, { vol: "10мг/10", price: 22600 }] },
+      { name: "Semax", description: "Пептид.", variants: [{ vol: "5мг/10", price: 5500 }, { vol: "10мг/10", price: 6600 }, { vol: "30мг/10", price: 14500 }] },
+      { name: "Selank", description: "Пептид.", variants: [{ vol: "5мг/10", price: 5500 }, { vol: "10мг/10", price: 7200 }, { vol: "30мг/10", price: 14500 }] },
+      { name: "Oxytocin", description: "Пептид.", variants: [{ vol: "5мг/10", price: 5800 }, { vol: "10мг/10", price: 7500 }] },
+      { name: "Epithalon", description: "Пептид.", variants: [{ vol: "10мг/10", price: 5600 }, { vol: "40мг/10", price: 12000 }, { vol: "50мг/10", price: 14500 }] },
+      { name: "DSIP", description: "Пептид.", variants: [{ vol: "5мг/10", price: 5800 }, { vol: "10мг/10", price: 8300 }, { vol: "15мг/10", price: 9900 }] },
+      { name: "MT-2", description: "Пептид.", variants: [{ vol: "5мг/10", price: 6200 }, { vol: "10мг/10", price: 6700 }] },
+      { name: "PT-141", description: "Пептид.", variants: [{ vol: "10мг/10", price: 7400 }] },
+      { name: "Gonadorelin", description: "Пептид.", variants: [{ vol: "2мг/10", price: 5100 }] },
+      { name: "HCG", description: "Гонадотропин.", variants: [{ vol: "10.000IU/10", price: 14900 }, { vol: "5000UI/10", price: 8700 }, { vol: "2000UI/10", price: 6500 }] },
+      { name: "HMG", description: "Гонадотропин.", variants: [{ vol: "75UI/10", price: 7900 }] },
+      { name: "EPO", description: "Эритропоэтин.", variants: [{ vol: "3000UI/5", price: 11200 }] },
+      { name: "IGF-1LR3", description: "Фактор роста.", variants: [{ vol: "0.1мг/10", price: 5900 }, { vol: "1мг/10", price: 19500 }] },
+      { name: "IGF-DES", description: "Фактор роста.", variants: [{ vol: "2мг/10", price: 7000 }] },
+      { name: "MOTS-c", description: "Пептид.", variants: [{ vol: "10мг/10", price: 5800 }, { vol: "20мг/10", price: 12800 }, { vol: "40мг/10", price: 17800 }] },
+      { name: "NAD+", description: "Кофермент.", variants: [{ vol: "500мг/10", price: 7000 }, { vol: "1000мг/10", price: 10000 }] },
+      { name: "5-amino-1mq", description: "Соединение.", variants: [{ vol: "5мг/10", price: 5600 }, { vol: "10мг/10", price: 6500 }, { vol: "50мг/10", price: 9100 }] },
+      { name: "ARA-290", description: "Пептид.", variants: [{ vol: "10мг/10", price: 8300 }] },
+      { name: "Snap-8", description: "Пептид.", variants: [{ vol: "10мг/10", price: 5800 }] },
+      { name: "Cerebrolysin", description: "Пептид.", variants: [{ vol: "60мг/10", price: 5000 }] },
+      { name: "KPV", description: "Пептид.", variants: [{ vol: "10мг/10", price: 7500 }] },
+      { name: "Adamax", description: "Пептид.", variants: [{ vol: "5мг/10", price: 16600 }] },
+      { name: "Pinealon", description: "Пептид.", variants: [{ vol: "5мг/10", price: 5800 }, { vol: "10мг/10", price: 8300 }, { vol: "20мг/10", price: 12800 }] }
+    ]
+  },
+  {
+    name: "ПЕПТИДЫ 2",
+    products: [
+      { name: "PHC-27", description: "Пептид.", variants: [{ vol: "5мг/10", price: 7500 }, { vol: "10мг/10", price: 11600 }] },
+      { name: "Testagen", description: "Пептид.", variants: [{ vol: "10мг/10", price: 9200 }, { vol: "20мг/10", price: 13700 }] },
+      { name: "Humanin", description: "Пептид.", variants: [{ vol: "10мг/10", price: 20780 }] },
+      { name: "Triptorelin", description: "Пептид.", variants: [{ vol: "2мг/10", price: 5400 }] },
+      { name: "Bronchogen / Cardiogen / Cortagen / Livagen / Pancragen / Prostamax / Cartalax / Chonluten / Ctystalgen / Ovagen / Vesugen", description: "Пептиды. Все по 20мг/10 виал.", variants: [{ vol: "20мг/10", price: 11000 }] },
+      { name: "Matrixyl", description: "Пептид.", variants: [{ vol: "10мг/10", price: 4900 }] },
+      { name: "SS-31", description: "Пептид.", variants: [{ vol: "10мг/10", price: 9100 }, { vol: "25мг/10", price: 20300 }, { vol: "50мг/10", price: 26000 }] },
+      { name: "KissPeptin-10", description: "Пептид.", variants: [{ vol: "5мг/10", price: 6500 }, { vol: "10мг/10", price: 8300 }] },
+      { name: "Thymalin", description: "Пептид.", variants: [{ vol: "10мг/10", price: 8300 }] },
+      { name: "Thymosin Alpha-1", description: "Пептид.", variants: [{ vol: "2мг/10", price: 6300 }, { vol: "5мг/10", price: 9800 }, { vol: "10мг/10", price: 16200 }] },
+      { name: "FOXO4", description: "Пептид.", variants: [{ vol: "10мг/10", price: 28600 }] },
+      { name: "Melatonin", description: "Пептид.", variants: [{ vol: "10мг/10", price: 8300 }] },
+      { name: "Glutathione", description: "Пептид.", variants: [{ vol: "1500мг/10", price: 8700 }] },
+      { name: "Бактерицидная вода", description: "Стерильная вода.", variants: [{ vol: "3мл/10", price: 2600 }, { vol: "5мл/10", price: 2800 }, { vol: "10мл/10", price: 3100 }] },
+      { name: "Шприцы 100 штук", description: "Инсулиновые шприцы.", variants: [{ vol: "100шт", price: 1500 }] }
+    ]
+  },
+  {
+    name: "ШПРИЦ-РУЧКИ",
+    products: [
+      { name: "Reta Gen / Ретатрутид", description: "Шприц-ручка.", variants: [{ vol: "15.500₽", price: 15500 }] },
+      { name: "SS-31 + Mots-C", description: "Шприц-ручка.", variants: [{ vol: "15.500₽", price: 15500 }] },
+      { name: "EloraGen (Eloralintide)", description: "Шприц-ручка.", variants: [{ vol: "28.000₽", price: 28000 }] },
+      { name: "OsteoGen / Остеоген", description: "Шприц-ручка.", variants: [{ vol: "27.000₽", price: 27000 }] },
+      { name: "ПНС-27 / PNC-27", description: "Шприц-ручка.", variants: [{ vol: "31.500₽", price: 31500 }] },
+      { name: "Ipamorelin + CJC-1295", description: "Шприц-ручка.", variants: [{ vol: "14.500₽", price: 14500 }] },
+      { name: "Klow (BPC-157, TB-500, GHK-Cu, KPV)", description: "Шприц-ручка.", variants: [{ vol: "13.000₽", price: 13000 }] },
+      { name: "5-Amino-1MQ + Mots-C + SS-31", description: "Шприц-ручка.", variants: [{ vol: "16.000₽", price: 16000 }] },
+      { name: "CBL-514", description: "Шприц-ручка.", variants: [{ vol: "21.500₽", price: 21500 }] },
+      { name: "ARA-290", description: "Шприц-ручка.", variants: [{ vol: "14.000₽", price: 14000 }] },
+      { name: "MesoGen", description: "Шприц-ручка.", variants: [{ vol: "15.500₽", price: 15500 }] },
+      { name: "Somatomedin (IGF-1)", description: "Шприц-ручка.", variants: [{ vol: "20.500₽", price: 20500 }] },
+      { name: "Thymosin Alpha-1", description: "Шприц-ручка.", variants: [{ vol: "17.000₽", price: 17000 }] },
+      { name: "SLU-PP-332", description: "Шприц-ручка.", variants: [{ vol: "16.000₽", price: 16000 }] },
+      { name: "Ipamorelin + CJC-1295", description: "Шприц-ручка.", variants: [{ vol: "13.900₽", price: 13900 }] },
+      { name: "Mots-C", description: "Шприц-ручка.", variants: [{ vol: "11.000₽", price: 11000 }] },
+      { name: "Epobis", description: "Шприц-ручка.", variants: [{ vol: "15.200₽", price: 15200 }] },
+      { name: "Relax Time", description: "Шприц-ручка.", variants: [{ vol: "11.500₽", price: 11500 }] },
+      { name: "NAD+", description: "Шприц-ручка.", variants: [{ vol: "11.000₽", price: 11000 }] },
+      { name: "AxisGen HPG", description: "Шприц-ручка.", variants: [{ vol: "15.000₽", price: 15000 }] },
+      { name: "BPC-157 + GHK-Cu", description: "Шприц-ручка.", variants: [{ vol: "11.000₽", price: 11000 }] },
+      { name: "N-Acetyl Epitalon Amidate", description: "Шприц-ручка.", variants: [{ vol: "8500₽", price: 8500 }] },
+      { name: "P-21", description: "Шприц-ручка.", variants: [{ vol: "13.500₽", price: 13500 }] },
+      { name: "SS-31", description: "Шприц-ручка.", variants: [{ vol: "9500₽", price: 9500 }] },
+      { name: "РТ-141", description: "Шприц-ручка.", variants: [{ vol: "10.000₽", price: 10000 }] },
+      { name: "PEG-MGF", description: "Шприц-ручка.", variants: [{ vol: "10.000₽", price: 10000 }] },
+      { name: "AOD-9604", description: "Шприц-ручка.", variants: [{ vol: "17.000₽", price: 17000 }] },
+      { name: "RetaGen Ultra / Ретатрутид ультра", description: "Шприц-ручка.", variants: [{ vol: "21.500₽", price: 21500 }] },
+      { name: "TirzeGen / Тирзепатид", description: "Шприц-ручка.", variants: [{ vol: "13.500₽", price: 13500 }] },
+      { name: "5-amino-1MQ", description: "Шприц-ручка.", variants: [{ vol: "9000₽", price: 9000 }] },
+      { name: "AICAR", description: "Шприц-ручка.", variants: [{ vol: "11.000₽", price: 11000 }] },
+      { name: "BPC-157+TB-500", description: "Шприц-ручка.", variants: [{ vol: "9500₽", price: 9500 }] },
+      { name: "Cagrilintide", description: "Шприц-ручка.", variants: [{ vol: "10.500₽", price: 10500 }] },
+      { name: "BPC-157+KPV", description: "Шприц-ручка.", variants: [{ vol: "11.900₽", price: 11900 }] },
+      { name: "S-TWO (Sem+Sel)", description: "Шприц-ручка.", variants: [{ vol: "9000₽", price: 9000 }] },
+      { name: "TirzGen Ultra / Тирзепатид ультра", description: "Шприц-ручка.", variants: [{ vol: "17.000₽", price: 17000 }] },
+      { name: "SemaGen", description: "Шприц-ручка.", variants: [{ vol: "7500₽", price: 7500 }] },
+      { name: "LL-37", description: "Шприц-ручка.", variants: [{ vol: "10.000₽", price: 10000 }] },
+      { name: "Melanotan 2", description: "Шприц-ручка.", variants: [{ vol: "7500₽", price: 7500 }] },
+      { name: "AHK-Cu", description: "Шприц-ручка.", variants: [{ vol: "7000₽", price: 7000 }] },
+      { name: "Glow (GHK-Cu, TB-500, BPC-157)", description: "Шприц-ручка.", variants: [{ vol: "11.500₽", price: 11500 }] },
+      { name: "BPC-157", description: "Шприц-ручка.", variants: [{ vol: "9500₽", price: 9500 }] },
+      { name: "ТВ-500", description: "Шприц-ручка.", variants: [{ vol: "9500₽", price: 9500 }] },
+      { name: "DIHEXA", description: "Шприц-ручка.", variants: [{ vol: "10.500₽", price: 10500 }] },
+      { name: "Adipotide", description: "Шприц-ручка.", variants: [{ vol: "10.500₽", price: 10500 }] },
+      { name: "GHK-Cu", description: "Шприц-ручка.", variants: [{ vol: "7300₽", price: 7300 }] },
+      { name: "SNAP-8", description: "Шприц-ручка.", variants: [{ vol: "7500₽", price: 7500 }] },
+      { name: "Epitalon", description: "Шприц-ручка.", variants: [{ vol: "6000₽", price: 6000 }] },
+      { name: "Kisspeptin-10", description: "Шприц-ручка.", variants: [{ vol: "7500₽", price: 7500 }] },
+      { name: "LIVAGEN", description: "Шприц-ручка.", variants: [{ vol: "7000₽", price: 7000 }] },
+      { name: "CarniGen", description: "Шприц-ручка.", variants: [{ vol: "5900₽", price: 5900 }] },
+      { name: "Многоразовая шприц-ручка", description: "Шприц-ручка многоразовая.", variants: [{ vol: "5000₽", price: 5000 }] }
+    ]
+  },
+  {
+    name: "СРЕДСТВА ДЛЯ КОЖИ И ВОЛОС",
+    products: [
+      { name: "Адапален", description: "Ретиноид.", variants: [{ vol: "0.1%", price: 1200 }, { vol: "0.3%", price: 1100 }, { vol: "1%", price: 1200 }] },
+      { name: "Тазаротен", description: "Ретиноид.", variants: [{ vol: "0.1%", price: 1100 }] },
+      { name: "Третиноин", description: "Ретиноид.", variants: [{ vol: "0.025%", price: 600 }, { vol: "0.04%", price: 680 }, { vol: "0.1%", price: 680 }] },
+      { name: "Ацикловир крем", description: "Крем.", variants: [{ vol: "5%", price: 680 }] },
+      { name: "Изотретиноин", description: "Ретиноид.", variants: [{ vol: "5мг", price: 1500 }, { vol: "10мг", price: 1800 }, { vol: "20мг", price: 2100 }, { vol: "30мг", price: 2400 }, { vol: "40мг", price: 2700 }] },
+      { name: "Топикальный Миноксидил", description: "Раствор.", variants: [{ vol: "5%/60мл", price: 1200 }, { vol: "10%/60мл", price: 1700 }] },
+      { name: "Топикальный Миноксидил + Finasteride", description: "Раствор.", variants: [{ vol: "5%/60мл", price: 1500 }] },
+      { name: "Оральный миноксидил", description: "Таблетки.", variants: [{ vol: "2.5мг/100штук", price: 1500 }, { vol: "5мг/100штук", price: 1800 }, { vol: "10мг/100штук", price: 2000 }] },
+      { name: "Дутастерид", description: "Таблетки.", variants: [{ vol: "0.5мг/100штук", price: 1700 }] },
+      { name: "Финастерид", description: "Таблетки.", variants: [{ vol: "1мг/100штук", price: 1600 }, { vol: "5мг/100штук", price: 2000 }] }
+    ]
+  },
+  {
+    name: "ДИУРЕТИКИ И САРТАНЫ",
+    products: [
+      { name: "ТЕЛМИСАРТАН", description: "Сартан.", variants: [{ vol: "80мг/150штук", price: 2000 }] },
+      { name: "ДИОСМИН", description: "Диуретик.", variants: [{ vol: "300мг/100штук", price: 2500 }] },
+      { name: "ТОРАСЕМИД", description: "Диуретик.", variants: [{ vol: "20мг/150штук", price: 3000 }] },
+      { name: "СИМВАСТАТИН", description: "Статин.", variants: [{ vol: "10мг/100штук", price: 1400 }] },
+      { name: "ФУРОСЕМИД", description: "Диуретик.", variants: [{ vol: "40мг/100штук", price: 1400 }] },
+      { name: "ОЛМЕСАРТАН", description: "Сартан.", variants: [{ vol: "40мг/100штук", price: 3300 }] }
+    ]
+  },
+  {
+    name: "СПРЕИ",
+    products: [
+      { name: "BPC-157 спрей", description: "Спрей.", variants: [{ vol: "10 мг", price: 3300 }] },
+      { name: "TB-500 спрей", description: "Спрей.", variants: [{ vol: "10 мг", price: 3600 }] },
+      { name: "Ipamorelin спрей", description: "Спрей.", variants: [{ vol: "10 мг", price: 4700 }] },
+      { name: "Epithalon спрей", description: "Спрей.", variants: [{ vol: "10 мг", price: 3500 }] },
+      { name: "MOTS-C спрей", description: "Спрей.", variants: [{ vol: "10 мг", price: 3600 }] },
+      { name: "GHK-Cu спрей", description: "Спрей.", variants: [{ vol: "100 мг", price: 5800 }] },
+      { name: "Melanotan 2 спрей", description: "Спрей.", variants: [{ vol: "20 мг", price: 3400 }] },
+      { name: "PT-141 спрей", description: "Спрей.", variants: [{ vol: "10 мг", price: 4400 }] },
+      { name: "SS-31 спрей", description: "Спрей.", variants: [{ vol: "10 мг", price: 4300 }] },
+      { name: "PE 22-28 спрей", description: "Спрей.", variants: [{ vol: "10 мг", price: 3700 }] },
+      { name: "DSIP спрей", description: "Спрей.", variants: [{ vol: "10 мг", price: 3600 }] },
+      { name: "MOTS-C + SS-31 спрей", description: "Спрей.", variants: [{ vol: "10 мг + 10 мг", price: 6400 }] },
+      { name: "Semax спрей", description: "Спрей.", variants: [{ vol: "20мг", price: 3500 }] },
+      { name: "Selank спрей", description: "Спрей.", variants: [{ vol: "20мг", price: 3800 }] },
+      { name: "Oxytocin спрей", description: "Спрей.", variants: [{ vol: "2мг", price: 3400 }] },
+      { name: "Epobis спрей", description: "Спрей.", variants: [{ vol: "10мг", price: 7300 }] },
+      { name: "VIP спрей", description: "Спрей.", variants: [{ vol: "10мг", price: 5400 }] },
+      { name: "Kisspeptin-10 спрей", description: "Спрей.", variants: [{ vol: "10мг", price: 4800 }] },
+      { name: "NAD+ спрей", description: "Спрей.", variants: [{ vol: "2000мг", price: 4300 }] },
+      { name: "Epithalon+Dsip+Ipamorelin спрей", description: "Спрей.", variants: [{ vol: "10мг/10мг/5мг", price: 5900 }] },
+      { name: "ADAMAX спрей", description: "Спрей.", variants: [{ vol: "10мг", price: 5300 }] },
+      { name: "DNSP-11 спрей", description: "Спрей.", variants: [{ vol: "10мг", price: 6900 }] },
+      { name: "KPV спрей", description: "Спрей.", variants: [{ vol: "10мг", price: 4800 }] }
+    ]
+  }
+];
+
+let cart = [];
+let selectedPayment = null;
+let selectedDelivery = null;
+let currentProduct = null;
+let currentVolume = 0;
+
+function renderCategories(){
+  const grid = document.getElementById('categoryGrid');
+  grid.innerHTML = '';
+  catalog.forEach((cat, i) => {
+    const card = document.createElement('button');
+    card.className = 'category-card';
+    card.innerHTML = `
+      <span class="category-number">0${i+1} / CATEGORY</span>
+      <span class="category-name">${cat.name}</span>
+      <span class="category-count">${cat.products.length} позиций</span>
+      <span class="category-arrow">↗</span>
+    `;
+    card.onclick = () => openCategory(i);
+    grid.appendChild(card);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', renderCategories);
+
+function openCategory(index){
+  const cat = catalog[index];
+  document.getElementById('categoriesSection').classList.add('hidden');
+  document.getElementById('cartSection').classList.add('hidden');
+  document.getElementById('productsSection').classList.remove('hidden');
+  document.getElementById('productsHeading').textContent = cat.name;
+
+  const grid = document.getElementById('productsGrid');
+  grid.innerHTML = '';
+  cat.products.forEach(prod => {
+    const card = document.createElement('div');
+    card.className = 'product-card';
+    card.innerHTML = `
+      <span class="product-name">${prod.name}</span>
+      <span class="product-type">${prod.variants[0].vol}</span>
+      <span class="product-price">от ${prod.variants[0].price.toLocaleString()} ₽</span>
+    `;
+    card.onclick = () => openProduct(prod);
+    grid.appendChild(card);
+  });
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function backToCategories(){
+  document.getElementById('productsSection').classList.add('hidden');
+  document.getElementById('cartSection').classList.add('hidden');
+  document.getElementById('categoriesSection').classList.remove('hidden');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function openProduct(prod){
+  currentProduct = prod;
+  currentVolume = 0;
+  document.getElementById('modalTitle').textContent = prod.name;
+  document.getElementById('modalDescription').textContent = prod.description;
+  
+  const volumeButtons = document.getElementById('volumeButtons');
+  volumeButtons.innerHTML = '';
+  prod.variants.forEach((v, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'choice-btn' + (i === 0 ? ' active' : '');
+    btn.textContent = v.vol;
+    btn.onclick = () => {
+      currentVolume = i;
+      renderVolumeButtons();
+    };
+    volumeButtons.appendChild(btn);
+  });
+  updatePrice();
+  document.getElementById('productModal').classList.add('active');
+}
+
+function renderVolumeButtons(){
+  document.querySelectorAll('#volumeButtons .choice-btn').forEach((btn, i) => {
+    btn.classList.toggle('active', i === currentVolume);
+  });
+  updatePrice();
+}
+
+function updatePrice(){
+  const v = currentProduct.variants[currentVolume];
+  document.getElementById('priceDisplay').textContent = v.price.toLocaleString() + ' ₽';
+}
+
+function addCurrentToCart(){
+  const v = currentProduct.variants[currentVolume];
+  const existing = cart.find(i => i.name === currentProduct.name && i.vol === v.vol);
+  if(existing){
+    existing.qty += 1;
+  } else {
+    cart.push({
+      name: currentProduct.name,
+      vol: v.vol,
+      price: v.price,
+      qty: 1
+    });
+  }
+  updateCartCount();
+  closeModal();
+  openCart();
+}
+
+function closeModal(){
+  document.getElementById('productModal').classList.remove('active');
+}
+
+function updateCartCount(){
+  const total = cart.reduce((s,i)=>s+i.qty,0);
+  document.getElementById('cartCountHeader').textContent = total;
+}
+
+function renderCart(){
+  const empty = document.getElementById('cartEmpty');
+  const content = document.getElementById('cartContent');
+  const list = document.getElementById('cartList');
+  const totalEl = document.getElementById('cartTotalValue');
+
+  if(cart.length === 0){
+    empty.classList.remove('hidden');
+    content.classList.add('hidden');
+    return;
+  }
+  empty.classList.add('hidden');
+  content.classList.remove('hidden');
+  list.innerHTML = '';
+  let total = 0;
+
+  cart.forEach((item, idx) => {
+    total += item.price * item.qty;
+    const row = document.createElement('div');
+    row.className = 'cart-item';
+    row.innerHTML = `
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-meta">${item.vol} × ${item.qty}</div>
+      </div>
+      <div class="cart-qty">
+        <button type="button" onclick="changeQty(${idx},-1)">−</button>
+        <span>${item.qty}</span>
+        <button type="button" onclick="changeQty(${idx},1)">+</button>
+      </div>
+      <div class="cart-item-price">${(item.price * item.qty).toLocaleString()} ₽</div>
+      <button type="button" class="cart-remove" onclick="removeFromCart(${idx})">×</button>
+    `;
+    list.appendChild(row);
+  });
+
+  totalEl.textContent = total.toLocaleString() + ' ₽';
+}
+
+function changeQty(idx, delta){
+  if(!cart[idx]) return;
+  cart[idx].qty += delta;
+  if(cart[idx].qty <= 0) cart.splice(idx,1);
+  updateCartCount();
+  renderCart();
+}
+
+function removeFromCart(idx){
+  cart.splice(idx,1);
+  updateCartCount();
+  renderCart();
+}
+
+function openCart(){
+  document.getElementById('categoriesSection').classList.add('hidden');
+  document.getElementById('productsSection').classList.add('hidden');
+  document.getElementById('cartSection').classList.remove('hidden');
+  renderCart();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function backFromCart(){
+  document.getElementById('cartSection').classList.add('hidden');
+  document.getElementById('categoriesSection').classList.remove('hidden');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function setPayment(type){
+  selectedPayment = type;
+  document.getElementById('payBank').classList.toggle('active', type === 'bank');
+  document.getElementById('payCrypto').classList.toggle('active', type === 'crypto');
+}
+
+function setDelivery(type){
+  selectedDelivery = type;
+  document.getElementById('delSdek').classList.toggle('active', type === 'sdek');
+  document.getElementById('delPost').classList.toggle('active', type === 'post');
+  const label = document.getElementById('addressLabel');
+  if(type === 'sdek'){
+    label.textContent = 'АДРЕС СДЭК';
+  } else if(type === 'post'){
+    label.textContent = 'АДРЕС ПОЧТЫ РОССИИ';
+  } else {
+    label.textContent = 'АДРЕС';
+  }
+}
+
+function submitOrder(){
+  const name = document.getElementById('inputName').value.trim();
+  const phone = document.getElementById('inputPhone').value.trim();
+  const city = document.getElementById('inputCity').value.trim();
+  const index = document.getElementById('inputIndex').value.trim();
+  const address = document.getElementById('inputAddress').value.trim();
+
+  if(cart.length === 0) return;
+  if(!name || name.split(/\s+/).length < 2) return alert('Введите корректное ФИО');
+  if(phone.replace(/\D/g,'').length < 10) return alert('Введите корректный телефон');
+  if(city.length < 2) return alert('Введите город');
+  if(index.length < 3) return alert('Введите индекс');
+  if(address.length < 5) return alert('Введите адрес');
+  if(!selectedPayment) return alert('Выберите способ оплаты');
+  if(!selectedDelivery) return alert('Выберите способ доставки');
+
+  const total = cart.reduce((s,i)=>s + i.price * i.qty, 0);
+  const paymentText = selectedPayment === 'bank' ? 'Перевод' : 'Крипта';
+  const deliveryText = selectedDelivery === 'sdek' ? 'СДЭК' : 'Почта России';
+
+  const lines = [];
+  lines.push('🛒 НОВЫЙ ЗАКАЗ');
+  lines.push('');
+  lines.push(`👤 ФИО: ${name}`);
+  lines.push(`📞 Телефон: ${phone}`);
+  lines.push(`🏙 Город: ${city}`);
+  lines.push(`📮 Индекс: ${index}`);
+  lines.push(`📍 Адрес (${deliveryText}): ${address}`);
+  lines.push(`💳 Оплата: ${paymentText}`);
+  lines.push(`🚚 Доставка: ${deliveryText}`);
+  lines.push('');
+  lines.push('📦 ТОВАРЫ:');
+  cart.forEach(i => {
+    lines.push(`• ${i.name} (${i.vol}) — ${i.qty} шт. = ${(i.price * i.qty).toLocaleString()} ₽`);
+  });
+  lines.push('');
+  lines.push(`💰 ИТОГО: ${total.toLocaleString()} ₽`);
+
+  window.open('https://t.me/kre1kz?text=' + encodeURIComponent(lines.join('\n')), '_blank');
+}
+</script>
+</body>
+</html>
+```
