@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -19,6 +18,7 @@
  --line:rgba(201,162,39,.35);
 }
 *{box-sizing:border-box}
+html,body{height:100%}
 body{
   margin:0;
   background:var(--bg);
@@ -43,6 +43,116 @@ body::before{
 }
 button{font:inherit;cursor:pointer}
 .hidden{display:none!important}
+
+/* ===== INTRO ===== */
+.intro{
+  position:fixed;
+  inset:0;
+  z-index:1000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(201,162,39,.18), transparent 60%),
+    radial-gradient(ellipse at 50% 100%, rgba(201,162,39,.08), transparent 55%),
+    #07080a;
+  overflow:hidden;
+}
+.intro::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:repeating-linear-gradient(-45deg, #0a0b0d, #0a0b0d 14px, #121417 14px, #121417 28px);
+  opacity:.55;
+  z-index:-1;
+}
+.intro-content{
+  width:min(720px, 100%);
+  max-height: calc(100vh - 32px);
+  display:flex;
+  flex-direction:column;
+  background:rgba(15,17,20,.94);
+  border:1px solid var(--yellow-dark);
+  box-shadow:0 0 50px rgba(201,162,39,.12);
+  padding:26px 32px 20px;
+  position:relative;
+  text-align:left;
+}
+.intro-content::before{
+  content:"";
+  position:absolute;
+  left:0; top:0; right:0;
+  height:2px;
+  background:linear-gradient(90deg, transparent, var(--yellow), transparent);
+}
+.intro-top{flex:0 0 auto}
+.intro-logo{
+  font:600 clamp(30px,5.2vw,48px) Oswald;
+  letter-spacing:3px;
+  margin:0;
+  color:#fff;
+  line-height:1;
+}
+.intro-logo span{color:var(--yellow)}
+.intro-tag{
+  display:inline-block;
+  margin-top:8px;
+  padding:5px 11px;
+  border:1px solid var(--yellow);
+  color:var(--yellow);
+  font-size:9px;
+  letter-spacing:2.5px;
+  text-transform:uppercase;
+  font-weight:800;
+}
+.intro-body{
+  flex:1 1 auto;
+  overflow-y:auto;
+  margin:16px 0 12px;
+  padding-right:6px;
+  color:#b9c0c6;
+  font-size:clamp(11px,1.35vh,13px);
+  line-height:1.62;
+}
+.intro-body p{margin:0 0 9px}
+.intro-body p:last-child{margin-bottom:0}
+.intro-body .gold{color:var(--yellow); font-weight:800}
+.intro-body .hi{color:#fff; font-weight:800}
+.intro-body::-webkit-scrollbar{width:4px}
+.intro-body::-webkit-scrollbar-thumb{background:var(--yellow-dark); border-radius:4px}
+.intro-footer{
+  flex:0 0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  flex-wrap:wrap;
+  padding-top:12px;
+  border-top:1px solid rgba(201,162,39,.18);
+}
+.intro-open{
+  padding:14px 46px;
+  background:var(--yellow);
+  color:#08090a;
+  border:1px solid var(--yellow);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  transition:.3s;
+}
+.intro-open:hover{
+  background:transparent;
+  color:#fff;
+  box-shadow:0 0 22px var(--yellow-glow);
+}
+.intro-note{
+  color:#5f676e;
+  font-size:9px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
 
 header{
   height:76px;
@@ -212,6 +322,17 @@ header{
 .modal-product-photo.show{display:block;}
 
 .product-name{display:block; padding:5px 0 10px; font:19px Oswald; min-height:50px; z-index:2;}
+.product-desc{
+  font-size:12px;
+  line-height:1.6;
+  color:#9aa2a8;
+  margin-bottom:12px;
+  z-index:2;
+  display:-webkit-box;
+  -webkit-line-clamp:5;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
 .product-type{font-size:11px; color:#858d94; margin-bottom:15px; z-index:2;}
 .product-price{font:19px Oswald; color:var(--yellow); margin-top:auto; z-index:2;}
 
@@ -347,15 +468,24 @@ header{
 .form-field.error input{border-color:#d33;}
 .form-error{color:#d33; font-size:11px; min-height:14px;}
 .payment-title,.delivery-title{color:var(--yellow); font-size:10px; letter-spacing:2px; text-transform:uppercase; font-weight:800; margin:22px 0 10px;}
-.payment-buttons,.delivery-buttons{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+.payment-buttons{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+.delivery-buttons{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
 .payment-btn,.delivery-btn{padding:16px 20px; background:var(--panel); border:1px solid var(--yellow-dark); color:var(--white); font-size:12px; letter-spacing:1px; text-transform:uppercase; font-weight:700; transition:.25s; text-align:center;}
 .payment-btn:hover,.delivery-btn:hover{border-color:var(--yellow);}
 .payment-btn.active,.delivery-btn.active{background:var(--yellow); color:#08090a; border-color:var(--yellow); box-shadow:0 0 20px var(--yellow-glow);}
 .checkout-submit{margin-top:25px; width:100%; padding:18px; background:var(--yellow); color:#08090a; border:1px solid var(--yellow); font-size:12px; letter-spacing:3px; text-transform:uppercase; font-weight:800; transition:.3s;}
 .checkout-submit:hover{background:transparent; color:var(--white); box-shadow:0 0 25px var(--yellow-glow);}
 .support-section{padding:40px 20px; text-align:center; border-top:1px solid var(--line); background:#0a0800;}
-.support-buttons{display:flex; flex-wrap:wrap; justify-content:center; gap:14px; margin-top:20px;}
-.support-link{padding:14px 26px; border:1px solid var(--yellow); color:var(--white); text-decoration:none; font-size:11px; font-weight:800; letter-spacing:2px; text-transform:uppercase; transition:.3s;}
+.support-buttons{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  margin-top:20px;
+  max-width:640px;
+  margin-left:auto;
+  margin-right:auto;
+}
+.support-link{padding:14px 26px; border:1px solid var(--yellow); color:var(--white); text-decoration:none; font-size:11px; font-weight:800; letter-spacing:2px; text-transform:uppercase; transition:.3s; text-align:center;}
 .support-link:hover{background:var(--yellow); color:#08090a; box-shadow:0 0 20px var(--yellow-glow);}
 footer{text-align:center; padding:25px; border-top:1px solid var(--line); color:var(--yellow); font-size:10px; letter-spacing:1px;}
 @media(max-width:700px){
@@ -375,8 +505,11 @@ footer{text-align:center; padding:25px; border-top:1px solid var(--line); color:
   .delivery-buttons{grid-template-columns:1fr;}
   .cart-item{flex-wrap:wrap;}
   .cart-item-price{min-width:auto; text-align:left; width:100%;}
+  .intro-content{padding:18px 16px 14px;}
+  .intro-footer{flex-direction:column; align-items:flex-start; gap:8px;}
+  .intro-open{width:100%; text-align:center;}
+  .support-buttons{grid-template-columns:1fr 1fr;}
 }
-
 
 .search-input{
   width:100%; background:var(--panel); border:1px solid var(--line);
@@ -439,6 +572,27 @@ footer{text-align:center; padding:25px; border-top:1px solid var(--line); color:
 
 <body>
 
+<div class="intro" id="intro">
+  <div class="intro-content">
+    <div class="intro-top">
+      <h1 class="intro-logo">Change<span>pill</span></h1>
+      <span class="intro-tag">СООБЩЕСТВО · ЗНАНИЯ · ПУТЬ</span>
+    </div>
+    <div class="intro-body">
+      <p class="hi">Добро пожаловать в Changepill.</p>
+      <p>Наш путь начался ещё в 2021 году — в те времена, когда луксмаксинг только зарождался, а люди по крупицам собирали знания на форумах о внешности, лукизме и саморазвитии. Мы были среди тех, кто с самого начала погружался в тему, изучал каждую деталь и проверял всё на практике.</p>
+      <p>20 ноября 2025 года мы запустили первый полностью бесплатный канал с гайдами, методиками и советами. Именно с этого момента всё начало меняться. Снежный ком покатился: аудитория росла, появлялись единомышленники, первые кейсы людей, которым наши советы реально помогли. К каналу присоединился второй человек — менеджер, и проект стал развиваться ещё быстрее.</p>
+      <p>За этот период мы изучили огромный объём информации, протестировали множество схем и посмотрели, как работают другие магазины. В закрытом сообществе мы приняли решение открыть собственный шоп — доступный, лёгкий, качественный и чистый, с настоящими ценами. Ведь изначально наш путь строился на бескорыстной помощи людям в нашей сфере.</p>
+      <p>Именно так вы оказались здесь. Вы не просто зашли на сайт магазина — вы стали частью нашего большого комьюнити. Здесь вы получаете не только товар, но и поддержку, знания и путь, который мы прошли сами.</p>
+      <p class="gold">Добро пожаловать. Ты стал одним из нас.</p>
+    </div>
+    <div class="intro-footer">
+      <button class="intro-open" onclick="enterSite()">ОТКРЫТЬ</button>
+      <span class="intro-note">CHANGEPILL © 2026</span>
+    </div>
+  </div>
+</div>
+
 <header>
   <div class="brand">Change<span>pill</span></div>
   <div class="header-right">
@@ -459,12 +613,12 @@ footer{text-align:center; padding:25px; border-top:1px solid var(--line); color:
 
 <main class="container">
   <section id="categoriesSection">
-    <div class="section-heading"><h2>КАТАЛОГ ТОВАРОВ</h2></div>
-    <div class="category-grid" id="categoryGrid"></div>
     <div class="search-wrap">
       <input class="search-input" id="productSearch" type="search" placeholder="Поиск товара: Эрдафитиниб, Erdafitinib, BPC-157..." autocomplete="off" oninput="onProductSearch(this.value)" onfocus="onProductSearch(this.value)">
       <div class="search-suggest" id="searchSuggest"></div>
     </div>
+    <div class="section-heading"><h2>КАТАЛОГ ТОВАРОВ</h2></div>
+    <div class="category-grid" id="categoryGrid"></div>
   </section>
 
   <section id="productsSection" class="hidden">
@@ -501,6 +655,8 @@ footer{text-align:center; padding:25px; border-top:1px solid var(--line); color:
         <div class="delivery-buttons">
           <button type="button" class="delivery-btn" id="delSdek" onclick="setDelivery('sdek')">СДЭК</button>
           <button type="button" class="delivery-btn" id="delPost" onclick="setDelivery('post')">ПОЧТА РОССИИ</button>
+          <button type="button" class="delivery-btn" id="delWb" onclick="setDelivery('wb')">ВАЙЛДБЕРРИЗ</button>
+          <button type="button" class="delivery-btn" id="delOzon" onclick="setDelivery('ozon')">ОЗОН</button>
         </div>
         <button class="checkout-submit" onclick="submitOrder()">ОФОРМИТЬ ЗАКАЗ</button>
       </div>
@@ -563,253 +719,253 @@ const catalog = [
   {
     name: "ЭКСКЛЮЗИВ / ЭКСПЕРИМЕНТАЛКИ",
     products: [
-      { name: "Aqualyx Full Kit", type3d: "aqualyx", description: "Липолитический препарат.", variants: [{ vol: "8мл/10штук", price: 25900 }, { vol: "8мл/1штука", price: 4900 }] },
-      { name: "LipoVela", type3d: "lipovela", description: "Липолитик.", variants: [{ vol: "10мл/10штук", price: 13500 }, { vol: "10мл/1штука", price: 4000 }] },
-      { name: "Эрдафитиниб в капсулах", type3d: "jar", description: "Селективный ингибитор FGFR. Капсульная форма.", variants: [{ vol: "4мг/30штук", price: 5700 }] },
-      { name: "Эрдафитиниб порошок", type3d: "jar", description: "Порошковая форма эрдафитиниба.", variants: [{ vol: "1г", price: 9000 }, { vol: "500мг", price: 5000 }] },
-      { name: "Абалопаратид", type3d: "abaloparatide", description: "Аналог PTHrP.", variants: [{ vol: "10мг", price: 4800 }, { vol: "20мг", price: 6400 }, { vol: "30мг", price: 8600 }, { vol: "50мг", price: 14000 }, { vol: "100мг", price: 27000 }] },
-      { name: "KY-19382", type3d: "jar", description: "Активатор Wnt-пути.", variants: [{ vol: "500мг", price: 13000 }, { vol: "1г", price: 24000 }] },
-      { name: "Севеламер", type3d: "sevelamer", description: "Фосфат-биндер.", variants: [{ vol: "400мг/50штук", price: 3200 }, { vol: "800мг/50штук", price: 4000 }] },
-      { name: "Тамоксифен", type3d: "tamoxifen", description: "Модулятор эстрогеновых рецепторов.", variants: [{ vol: "10мг/100штук", price: 2500 }] },
-      { name: "Анастрозол", type3d: "anastrozole", description: "Ингибитор ароматазы.", variants: [{ vol: "1мг/100штук", price: 2700 }] },
-      { name: "Экземестан", type3d: "exemestane", description: "Стероидный ингибитор ароматазы.", variants: [{ vol: "25мг/100штук", price: 4000 }] },
-      { name: "Летрозол", type3d: "letrozole", description: "Ингибитор ароматазы.", variants: [{ vol: "2.5мг/100штук", price: 2800 }] }
+      { name: "Aqualyx Full Kit", type3d: "aqualyx", description: "Липолитический препарат для локальной коррекции жира.", descriptionLong: "Липолитический препарат нового поколения. Комплексный набор для коррекции локальных жировых отложений. Действует локально, разрушая адипоциты и запуская естественные процессы выведения. Полный набор рассчитан на курс и включает всё необходимое для приготовления и введения.", variants: [{ vol: "8мл/10штук", price: 25900 }, { vol: "8мл/1штука", price: 4900 }] },
+      { name: "LipoVela", type3d: "lipovela", description: "Инъекционный липолитик.", descriptionLong: "Инъекционный липолитик для работы с локальными жировыми депо. Снижает объёмы в проблемных зонах, улучшает рельеф и плотность тканей. Курс подбирается индивидуально, результат накопительный.", variants: [{ vol: "10мл/10штук", price: 13500 }, { vol: "10мл/1штука", price: 4000 }] },
+      { name: "Эрдафитиниб в капсулах", type3d: "jar", description: "Селективный ингибитор FGFR.", descriptionLong: "Селективный ингибитор FGFR (рецепторов фактора роста фибробластов). Капсульная форма с точной дозировкой 4 мг для удобного приёма. Применяется для исследовательских целей, связанных с сигнальными путями FGFR.", variants: [{ vol: "4мг/30штук", price: 5700 }] },
+      { name: "Эрдафитиниб порошок", type3d: "jar", description: "Порошковая форма эрдафитиниба.", descriptionLong: "Порошковая форма эрдафитиниба высокой чистоты. Мелкокристаллический порошок, чувствительный к влаге. Предназначен для лабораторных исследований и самостоятельного приготовления растворов и капсул.", variants: [{ vol: "1г", price: 9000 }, { vol: "500мг", price: 5000 }] },
+      { name: "Абалопаратид", type3d: "abaloparatide", description: "Аналог PTHrP.", descriptionLong: "Аналог паратгормон-родственного белка (PTHrP). Стимулирует образование костной ткани, повышает минеральную плотность. Используется в схемах, направленных на укрепление костей и работу со скелетом.", variants: [{ vol: "10мг", price: 4800 }, { vol: "20мг", price: 6400 }, { vol: "30мг", price: 8600 }, { vol: "50мг", price: 14000 }, { vol: "100мг", price: 27000 }] },
+      { name: "KY-19382", type3d: "jar", description: "Активатор Wnt-пути.", descriptionLong: "Маломолекулярный активатор Wnt/β-catenin сигнального пути. Исследовательское соединение, применяемое в изучении регенерации тканей и роста. Поставляется в виде порошка.", variants: [{ vol: "500мг", price: 13000 }, { vol: "1г", price: 24000 }] },
+      { name: "Севеламер", type3d: "sevelamer", description: "Фосфат-биндер.", descriptionLong: "Фосфат-биндер, связывающий фосфаты в кишечнике. Применяется для контроля уровня фосфора. Таблетированная форма, дозировки 400 и 800 мг.", variants: [{ vol: "400мг/50штук", price: 3200 }, { vol: "800мг/50штук", price: 4000 }] },
+      { name: "Тамоксифен", type3d: "tamoxifen", description: "Модулятор эстрогеновых рецепторов.", descriptionLong: "Селективный модулятор эстрогеновых рецепторов (SERM). Применяется в схемах поддержки и восстановления после курсов, а также для профилактики эстроген-зависимых побочных эффектов. Таблетки 10 мг.", variants: [{ vol: "10мг/100штук", price: 2500 }] },
+      { name: "Анастрозол", type3d: "anastrozole", description: "Ингибитор ароматазы.", descriptionLong: "Нестероидный ингибитор ароматазы. Снижает конверсию тестостерона в эстрадиол. Используется для контроля уровня эстрогена. Таблетки 1 мг, упаковка 100 штук.", variants: [{ vol: "1мг/100штук", price: 2700 }] },
+      { name: "Экземестан", type3d: "exemestane", description: "Стероидный ингибитор ароматазы.", descriptionLong: "Стероидный ингибитор ароматазы необратимого действия. Блокирует синтез эстрогенов. Применяется в схемах гормонального контроля. Таблетки 25 мг.", variants: [{ vol: "25мг/100штук", price: 4000 }] },
+      { name: "Летрозол", type3d: "letrozole", description: "Ингибитор ароматазы.", descriptionLong: "Ингибитор ароматазы третьего поколения. Мощное подавление эстрадиола. Используется для контроля эстрогенового фона. Таблетки 2,5 мг, 100 штук.", variants: [{ vol: "2.5мг/100штук", price: 2800 }] }
     ]
   },
   {
     name: "ОРАЛЬНЫЕ ПРЕПАРАТЫ / САРМЫ / И ДРУГОЕ",
     products: [
-      { name: "Clenbuterol", type3d: "none", description: "Препарат для повышения метаболизма.", variants: [{ vol: "40мкг/100штук", price: 2000 }] },
-      { name: "Кломифен (Кломид)", type3d: "none", description: "Модулятор эстрогеновых рецепторов.", variants: [{ vol: "50мг/100штук", price: 3300 }] },
-      { name: "Fluoxymesterone (Халотестин)", type3d: "none", description: "Оральный препарат.", variants: [{ vol: "10мг/100штук", price: 8100 }] },
-      { name: "Dianabol", type3d: "none", description: "Оральный препарат.", variants: [{ vol: "10мг/100штук", price: 2800 }, { vol: "20мг/100штук", price: 3900 }, { vol: "50мг/100штук", price: 4800 }] },
-      { name: "Masterolone (Proviron)", type3d: "none", description: "Оральный препарат.", variants: [{ vol: "10мг/100штук", price: 4000 }, { vol: "25мг/100штук", price: 5600 }] },
-      { name: "Methenolone Acetate (Primo)", type3d: "none", description: "Оральный препарат.", variants: [{ vol: "10мг/100штук", price: 5000 }, { vol: "25мг/100штук", price: 9100 }, { vol: "50мг/100штук", price: 15000 }] },
-      { name: "Superdrol", type3d: "none", description: "Оральный препарат.", variants: [{ vol: "10мг/100штук", price: 3400 }] },
-      { name: "Т3", type3d: "none", description: "Гормон щитовидной железы.", variants: [{ vol: "25мкг/100штук", price: 2200 }, { vol: "40мкг/100штук", price: 2800 }] },
-      { name: "Т4", type3d: "none", description: "Гормон щитовидной железы.", variants: [{ vol: "40мкг/100штук", price: 2500 }] },
-      { name: "Anavar (Оксандролон)", type3d: "none", description: "Оральный препарат.", variants: [{ vol: "10мг/100штук", price: 3100 }, { vol: "25мг/100штук", price: 4700 }, { vol: "50мг/100штук", price: 7600 }] },
-      { name: "Anadrol (Oxymetholone)", type3d: "none", description: "Оральный препарат.", variants: [{ vol: "50мг/100штук", price: 4800 }] },
-      { name: "Winstrol (Stanozolol)", type3d: "none", description: "Оральный препарат.", variants: [{ vol: "10мг/100штук", price: 2500 }, { vol: "25мг/100штук", price: 4000 }, { vol: "50мг/100штук", price: 4800 }] },
-      { name: "Turinabol", type3d: "none", description: "Оральный препарат.", variants: [{ vol: "10мг/100штук", price: 3600 }, { vol: "25мг/100штук", price: 4800 }, { vol: "50мг/100штук", price: 8700 }] },
-      { name: "DHB (1-Test)", type3d: "none", description: "Оральный препарат.", variants: [{ vol: "10мг/100штук", price: 4800 }] },
-      { name: "Salbutamol", type3d: "none", description: "Оральный препарат.", variants: [{ vol: "20мг/100штук", price: 2900 }] },
-      { name: "Methylstenbolone", type3d: "none", description: "Оральный препарат.", variants: [{ vol: "10мг/100штук", price: 6000 }] },
-      { name: "Tesofensine", type3d: "none", description: "Оральный препарат.", variants: [{ vol: "500мкг/100штук", price: 5600 }] },
-      { name: "Ligandrol (LGD-4033)", type3d: "none", description: "САРМ.", variants: [{ vol: "10мг/100штук", price: 4500 }] },
-      { name: "MK-677 (Ibutamoren)", type3d: "none", description: "САРМ.", variants: [{ vol: "10мг/100штук", price: 4500 }] },
-      { name: "SR9009", type3d: "none", description: "САРМ.", variants: [{ vol: "10мг/100штук", price: 4800 }] },
-      { name: "RAD140", type3d: "none", description: "САРМ.", variants: [{ vol: "10мг/100штук", price: 5400 }] },
-      { name: "Ostarine (MK-2866)", type3d: "none", description: "САРМ.", variants: [{ vol: "25мг/100штук", price: 4000 }] },
-      { name: "Andarine S4", type3d: "none", description: "САРМ.", variants: [{ vol: "25мг/100штук", price: 4800 }] },
-      { name: "Cardarine (GW-501516)", type3d: "none", description: "САРМ.", variants: [{ vol: "10мг/100штук", price: 3900 }] },
-      { name: "YK11", type3d: "none", description: "САРМ.", variants: [{ vol: "10мг/100штук", price: 7400 }] },
-      { name: "17a-Methyl-1-testosterone (M1T)", type3d: "none", description: "Оральный препарат.", variants: [{ vol: "10мг/100штук", price: 4200 }] },
-      { name: "Prednisone", type3d: "none", description: "Оральный препарат.", variants: [{ vol: "10мг/100штук", price: 3500 }] },
-      { name: "DNP капсулы", type3d: "none", description: "Оральный препарат.", variants: [{ vol: "200мг/50штук", price: 6300 }] },
-      { name: "BPC-157 капсулы", type3d: "none", description: "Пептид в капсулах.", variants: [{ vol: "500мкг/60штук", price: 5900 }, { vol: "500мкг/100штук", price: 6300 }] },
-      { name: "Semaglutide капсулы", type3d: "none", description: "Агонист GLP-1.", variants: [{ vol: "500мкг/25штук", price: 3500 }, { vol: "3мг/25штук", price: 5500 }, { vol: "7мг/25штук", price: 8500 }] },
-      { name: "Tirzepatide капсулы", type3d: "none", description: "Агонист GIP/GLP-1.", variants: [{ vol: "500мкг/25штук", price: 3500 }] },
-      { name: "5-amino-1mq капсулы", type3d: "none", description: "Соединение.", variants: [{ vol: "50мг/25штук", price: 4900 }] },
-      { name: "Enclomiphene (Андроксал)", type3d: "none", description: "Модулятор рецепторов.", variants: [{ vol: "25мг/100", price: 8600 }] },
-      { name: "SLU-PP-332", type3d: "none", description: "Соединение.", variants: [{ vol: "250мкг/100штук", price: 3100 }, { vol: "500мкг/100штук", price: 3500 }, { vol: "1000мкг/100штук", price: 4000 }, { vol: "5мг/100штук", price: 5800 }, { vol: "20мг/100штук", price: 8500 }, { vol: "50мг/100штук", price: 12700 }, { vol: "100мг/100штук", price: 13700 }] },
-      { name: "KPV", type3d: "none", description: "Пептид в капсулах.", variants: [{ vol: "500мкг/100штук", price: 5900 }] },
-      { name: "BPC-157 + TB500", type3d: "none", description: "Комбинация.", variants: [{ vol: "1000мкг/100штук", price: 14500 }] },
-      { name: "Methylene Blue", type3d: "none", description: "Соединение.", variants: [{ vol: "20мг/100штук", price: 3100 }] },
-      { name: "BAM15 капсулы", type3d: "none", description: "Соединение.", variants: [{ vol: "50мг/60штук", price: 9500 }] },
-      { name: "TB500 капсулы", type3d: "none", description: "Пептид.", variants: [{ vol: "500мкг/100штук", price: 9300 }] },
-      { name: "Dapoxetine", type3d: "none", description: "Оральный препарат.", variants: [{ vol: "500мкг/100штук", price: 4000 }] },
-      { name: "Тестостероновый гель", type3d: "none", description: "Гель.", variants: [{ vol: "5мг 1%", price: 1200 }] }
+      { name: "Тестостероновый гель", type3d: "none", description: "Трансдермальный гель тестостерона 1%.", descriptionLong: "Трансдермальный гель тестостерона 1%. Наносится на кожу, обеспечивает постепенное высвобождение гормона. Удобная форма для заместительной терапии и поддержания уровня. Фасовка 5 мг.", variants: [{ vol: "5мг 1%", price: 1200 }], photo: "img.8001.JPG" },
+      { name: "Clenbuterol", type3d: "none", description: "Бета-2-агонист для сушки.", descriptionLong: "Бета-2-агонист, повышающий метаболизм и термогенез. Используется в схемах сушки. Таблетки 40 мкг, 100 штук в упаковке.", variants: [{ vol: "40мкг/100штук", price: 2000 }] },
+      { name: "Кломифен (Кломид)", type3d: "none", description: "Модулятор эстрогеновых рецепторов.", descriptionLong: "Селективный модулятор эстрогеновых рецепторов. Стимулирует выработку ЛГ и ФСГ, помогает восстановить собственную ось. Таблетки 50 мг, 100 штук.", variants: [{ vol: "50мг/100штук", price: 3300 }] },
+      { name: "Fluoxymesterone (Халотестин)", type3d: "none", description: "Оральный андроген.", descriptionLong: "Оральный андроген с высокой анаболической активностью. Применяется в коротких схемах для силы и плотности. Таблетки 10 мг, 100 штук.", variants: [{ vol: "10мг/100штук", price: 8100 }] },
+      { name: "Dianabol", type3d: "none", description: "Оральный анаболик.", descriptionLong: "Оральный анаболик на основе метандиенона. Классика для набора массы и силы. Доступен в дозировках 10, 20 и 50 мг по 100 таблеток.", variants: [{ vol: "10мг/100штук", price: 2800 }, { vol: "20мг/100штук", price: 3900 }, { vol: "50мг/100штук", price: 4800 }] },
+      { name: "Masterolone (Proviron)", type3d: "none", description: "Оральный андроген.", descriptionLong: "Оральный андроген с антиэстрогенным эффектом. Повышает свободный тестостерон, улучшает плотность. Таблетки 10 и 25 мг.", variants: [{ vol: "10мг/100штук", price: 4000 }, { vol: "25мг/100штук", price: 5600 }] },
+      { name: "Methenolone Acetate (Primo)", type3d: "none", description: "Оральный анаболик.", descriptionLong: "Оральная форма примоболана. Мягкий анаболик для сухой массы и сохранения мышц. Дозировки 10, 25 и 50 мг.", variants: [{ vol: "10мг/100штук", price: 5000 }, { vol: "25мг/100штук", price: 9100 }, { vol: "50мг/100штук", price: 15000 }] },
+      { name: "Superdrol", type3d: "none", description: "Мощный оральный анаболик.", descriptionLong: "Мощный оральный анаболик для коротких курсов. Даёт быструю прибавку силы и массы. Таблетки 10 мг, 100 штук.", variants: [{ vol: "10мг/100штук", price: 3400 }] },
+      { name: "Т3", type3d: "none", description: "Гормон щитовидной железы.", descriptionLong: "Трийодтиронин, гормон щитовидной железы. Ускоряет метаболизм, применяется в схемах сушки. Таблетки 25 и 40 мкг.", variants: [{ vol: "25мкг/100штук", price: 2200 }, { vol: "40мкг/100штук", price: 2800 }] },
+      { name: "Т4", type3d: "none", description: "Гормон щитовидной железы.", descriptionLong: "Тироксин, гормон щитовидной железы. Поддерживает обмен веществ. Таблетки 40 мкг, 100 штук.", variants: [{ vol: "40мкг/100штук", price: 2500 }] },
+      { name: "Anavar (Оксандролон)", type3d: "none", description: "Оральный анаболик.", descriptionLong: "Оральный анаболик с мягким профилем. Используется для сухой массы и силы. Дозировки 10, 25 и 50 мг.", variants: [{ vol: "10мг/100штук", price: 3100 }, { vol: "25мг/100штук", price: 4700 }, { vol: "50мг/100штук", price: 7600 }] },
+      { name: "Anadrol (Oxymetholone)", type3d: "none", description: "Оральный анаболик.", descriptionLong: "Оральный анаболик с высокой силой действия. Быстрый набор массы и силы. Таблетки 50 мг, 100 штук.", variants: [{ vol: "50мг/100штук", price: 4800 }] },
+      { name: "Winstrol (Stanozolol)", type3d: "none", description: "Оральный анаболик.", descriptionLong: "Оральный анаболик для сушки и рельефа. Повышает плотность мышц. Дозировки 10, 25 и 50 мг.", variants: [{ vol: "10мг/100штук", price: 2500 }, { vol: "25мг/100штук", price: 4000 }, { vol: "50мг/100штук", price: 4800 }] },
+      { name: "Turinabol", type3d: "none", description: "Оральный анаболик.", descriptionLong: "Оральный анаболик с мягким действием. Популярен в схемах на сухую массу. Дозировки 10, 25 и 50 мг.", variants: [{ vol: "10мг/100штук", price: 3600 }, { vol: "25мг/100штук", price: 4800 }, { vol: "50мг/100штук", price: 8700 }] },
+      { name: "DHB (1-Test)", type3d: "none", description: "Оральный анаболик.", descriptionLong: "Оральная форма дигидроболдена. Даёт сухую плотную массу. Таблетки 10 мг, 100 штук.", variants: [{ vol: "10мг/100штук", price: 4800 }] },
+      { name: "Salbutamol", type3d: "none", description: "Бета-2-агонист.", descriptionLong: "Бета-2-агонист для бронхолитического и метаболического эффекта. Применяется в схемах сушки. Таблетки 20 мг, 100 штук.", variants: [{ vol: "20мг/100штук", price: 2900 }] },
+      { name: "Methylstenbolone", type3d: "none", description: "Оральный анаболик.", descriptionLong: "Оральный анаболик для коротких курсов. Высокая анаболическая активность. Таблетки 10 мг, 100 штук.", variants: [{ vol: "10мг/100штук", price: 6000 }] },
+      { name: "Tesofensine", type3d: "none", description: "Ингибитор обратного захвата.", descriptionLong: "Ингибитор обратного захвата моноаминов. Снижает аппетит, повышает расход энергии. Капсулы 500 мкг, 100 штук.", variants: [{ vol: "500мкг/100штук", price: 5600 }] },
+      { name: "Ligandrol (LGD-4033)", type3d: "none", description: "САРМ.", descriptionLong: "Селективный модулятор андрогенных рецепторов. Анаболический эффект без сильной андрогенности. Таблетки 10 мг, 100 штук.", variants: [{ vol: "10мг/100штук", price: 4500 }] },
+      { name: "MK-677 (Ibutamoren)", type3d: "none", description: "Стимулятор секреции GH.", descriptionLong: "Агонист рецептора грелина, стимулирует секрецию гормона роста. Повышает аппетит и качество восстановления. Таблетки 10 мг, 100 штук.", variants: [{ vol: "10мг/100штук", price: 4500 }] },
+      { name: "SR9009", type3d: "none", description: "Агонист Rev-ErbA.", descriptionLong: "Агонист Rev-ErbA, влияет на метаболизм и выносливость. Применяется в схемах сушки. Таблетки 10 мг, 100 штук.", variants: [{ vol: "10мг/100штук", price: 4800 }] },
+      { name: "RAD140", type3d: "none", description: "Мощный САРМ.", descriptionLong: "Мощный САРМ с анаболическим действием. Даёт силу и сухую массу. Таблетки 10 мг, 100 штук.", variants: [{ vol: "10мг/100штук", price: 5400 }] },
+      { name: "Ostarine (MK-2866)", type3d: "none", description: "Мягкий САРМ.", descriptionLong: "Мягкий САРМ для сохранения мышц и восстановления. Таблетки 25 мг, 100 штук.", variants: [{ vol: "25мг/100штук", price: 4000 }] },
+      { name: "Andarine S4", type3d: "none", description: "САРМ.", descriptionLong: "САРМ с выраженным эффектом на сухость и рельеф. Таблетки 25 мг, 100 штук.", variants: [{ vol: "25мг/100штук", price: 4800 }] },
+      { name: "Cardarine (GW-501516)", type3d: "none", description: "Агонист PPARδ.", descriptionLong: "Агонист PPARδ, повышает выносливость и сжигание жира. Таблетки 10 мг, 100 штук.", variants: [{ vol: "10мг/100штук", price: 3900 }] },
+      { name: "YK11", type3d: "none", description: "САРМ.", descriptionLong: "САРМ с миостатиновым механизмом. Мощный анаболик для сухой массы. Таблетки 10 мг, 100 штук.", variants: [{ vol: "10мг/100штук", price: 7400 }] },
+      { name: "17a-Methyl-1-testosterone (M1T)", type3d: "none", description: "Очень мощный оральный анаболик.", descriptionLong: "Очень мощный оральный анаболик для коротких курсов. Таблетки 10 мг, 100 штук.", variants: [{ vol: "10мг/100штук", price: 4200 }] },
+      { name: "Prednisone", type3d: "none", description: "Глюкокортикоид.", descriptionLong: "Глюкокортикоид с противовоспалительным действием. Таблетки 10 мг, 100 штук.", variants: [{ vol: "10мг/100штук", price: 3500 }] },
+      { name: "DNP капсулы", type3d: "none", description: "Разобщитель окислительного фосфорилирования.", descriptionLong: "Разобщитель окислительного фосфорилирования. Экстремально повышает расход энергии. Капсулы 200 мг, 50 штук.", variants: [{ vol: "200мг/50штук", price: 6300 }] },
+      { name: "BPC-157 капсулы", type3d: "none", description: "Пептид в капсулах.", descriptionLong: "Пептид BPC-157 в капсулах. Поддержка ЖКТ, восстановление тканей. 500 мкг, 60 или 100 капсул.", variants: [{ vol: "500мкг/60штук", price: 5900 }, { vol: "500мкг/100штук", price: 6300 }] },
+      { name: "Semaglutide капсулы", type3d: "none", description: "Оральный агонист GLP-1.", descriptionLong: "Оральный агонист GLP-1. Снижает аппетит, замедляет опорожнение желудка. Дозировки 500 мкг, 3 мг, 7 мг.", variants: [{ vol: "500мкг/25штук", price: 3500 }, { vol: "3мг/25штук", price: 5500 }, { vol: "7мг/25штук", price: 8500 }] },
+      { name: "Tirzepatide капсулы", type3d: "none", description: "Оральный агонист GIP/GLP-1.", descriptionLong: "Оральный агонист GIP/GLP-1. Мощное снижение аппетита и веса. Капсулы 500 мкг, 25 штук.", variants: [{ vol: "500мкг/25штук", price: 3500 }] },
+      { name: "5-amino-1mq капсулы", type3d: "none", description: "Ингибитор NNMT.", descriptionLong: "Соединение, ингибирующее NNMT. Влияет на жировой обмен и метаболизм. Капсулы 50 мг, 25 штук.", variants: [{ vol: "50мг/25штук", price: 4900 }] },
+      { name: "Enclomiphene (Андроксал)", type3d: "none", description: "Модулятор рецепторов.", descriptionLong: "Селективный модулятор эстрогеновых рецепторов. Стимулирует собственную выработку тестостерона. Таблетки 25 мг, 100 штук.", variants: [{ vol: "25мг/100", price: 8600 }] },
+      { name: "SLU-PP-332", type3d: "none", description: "Агонист ERR.", descriptionLong: "Агонист эстроген-связанных рецепторов ERR. Повышает выносливость и окисление жиров. Доступен в дозировках от 250 мкг до 100 мг.", variants: [{ vol: "250мкг/100штук", price: 3100 }, { vol: "500мкг/100штук", price: 3500 }, { vol: "1000мкг/100штук", price: 4000 }, { vol: "5мг/100штук", price: 5800 }, { vol: "20мг/100штук", price: 8500 }, { vol: "50мг/100штук", price: 12700 }, { vol: "100мг/100штук", price: 13700 }] },
+      { name: "KPV", type3d: "none", description: "Пептид в капсулах.", descriptionLong: "Пептид KPV в капсулах. Противовоспалительное действие, поддержка слизистых. 500 мкг, 100 штук.", variants: [{ vol: "500мкг/100штук", price: 5900 }] },
+      { name: "BPC-157 + TB500", type3d: "none", description: "Комбинация пептидов.", descriptionLong: "Комбинация двух пептидов для восстановления тканей и связок. Капсулы 1000 мкг, 100 штук.", variants: [{ vol: "1000мкг/100штук", price: 14500 }] },
+      { name: "Methylene Blue", type3d: "none", description: "Метиленовый синий.", descriptionLong: "Метиленовый синий. Поддержка митохондриальной функции и когнитивных процессов. Капсулы 20 мг, 100 штук.", variants: [{ vol: "20мг/100штук", price: 3100 }] },
+      { name: "BAM15 капсулы", type3d: "none", description: "Митохондриальный разобщитель.", descriptionLong: "Митохондриальный разобщитель. Повышает энергозатраты без роста температуры тела. Капсулы 50 мг, 60 штук.", variants: [{ vol: "50мг/60штук", price: 9500 }] },
+      { name: "TB500 капсулы", type3d: "none", description: "Пептид в капсулах.", descriptionLong: "Пептид TB-500 в капсулах. Восстановление тканей, подвижность. 500 мкг, 100 штук.", variants: [{ vol: "500мкг/100штук", price: 9300 }] },
+      { name: "Dapoxetine", type3d: "none", description: "Ингибитор обратного захвата.", descriptionLong: "Ингибитор обратного захвата серотонина. Применяется для контроля времени. Таблетки 500 мкг, 100 штук.", variants: [{ vol: "500мкг/100штук", price: 4000 }] }
     ]
   },
   {
     name: "ПЕПТИДЫ",
     products: [
-      { name: "Semaglutide", type3d: "none", description: "Агонист GLP-1.", variants: [{ vol: "2мг/10", price: 4300 }, { vol: "5мг/10", price: 4800 }, { vol: "10мг/10", price: 5900 }, { vol: "15мг/10", price: 6900 }, { vol: "20мг/10", price: 7900 }, { vol: "30мг/10", price: 8700 }] },
-      { name: "Tirzepatide", type3d: "none", description: "Агонист GIP/GLP-1.", variants: [{ vol: "5мг/10", price: 5100 }, { vol: "10мг/10", price: 5500 }, { vol: "15мг/10", price: 7000 }, { vol: "20мг/10", price: 8300 }, { vol: "30мг/10", price: 9000 }, { vol: "40мг/10", price: 12800 }, { vol: "50мг/10", price: 15300 }, { vol: "60мг/10", price: 16600 }, { vol: "70мг/11", price: 20300 }, { vol: "80мг/11", price: 21600 }, { vol: "90мг/11", price: 24500 }, { vol: "100мг/11", price: 25300 }, { vol: "110мг/12", price: 27800 }, { vol: "120мг/10", price: 28500 }] },
-      { name: "Retatrutide", type3d: "none", description: "Тройной агонист.", variants: [{ vol: "5мг/10", price: 5800 }, { vol: "10мг/10", price: 6600 }, { vol: "15мг/10", price: 9600 }, { vol: "20мг/10", price: 10000 }, { vol: "30мг/10", price: 15300 }, { vol: "40мг/10", price: 18700 }, { vol: "50мг/10", price: 21200 }, { vol: "60мг/10", price: 23700 }] },
-      { name: "Cagrilintide", type3d: "none", description: "Амилиновый аналог.", variants: [{ vol: "5мг/10", price: 9800 }, { vol: "10мг/10", price: 15800 }, { vol: "20мг/10", price: 22100 }] },
-      { name: "Cagrilintide + Semaglutide", type3d: "none", description: "Комбинация.", variants: [{ vol: "10мг/10", price: 16200 }] },
-      { name: "Cagrilintide + Retatrutide", type3d: "none", description: "Комбинация.", variants: [{ vol: "10мг/10", price: 15300 }] },
-      { name: "Mazdutide", type3d: "none", description: "Агонист GLP-1.", variants: [{ vol: "5мг/10", price: 12000 }, { vol: "10мг/10", price: 19500 }] },
-      { name: "Survodutide", type3d: "none", description: "Агонист GLP-1.", variants: [{ vol: "10мг/10", price: 24500 }] },
-      { name: "Liraglutide", type3d: "none", description: "Агонист GLP-1.", variants: [{ vol: "5мг/10", price: 18200 }, { vol: "10мг/10", price: 19800 }] },
-      { name: "GLP-1", type3d: "none", description: "Пептид.", variants: [{ vol: "5мг/10", price: 11200 }] },
-      { name: "BPC-157", type3d: "none", description: "Пептид.", variants: [{ vol: "5мг/10", price: 5000 }, { vol: "10мг/10", price: 5800 }, { vol: "20мг/10", price: 11200 }] },
-      { name: "BPC-157 5мг + TB500 5мг", type3d: "none", description: "Комбинация.", variants: [{ vol: "10мг/10", price: 9500 }] },
-      { name: "BPC-157 10мг + TB500 10мг", type3d: "none", description: "Комбинация.", variants: [{ vol: "20мг/10", price: 16600 }] },
-      { name: "TB500", type3d: "none", description: "Пептид.", variants: [{ vol: "2мг/10", price: 5600 }, { vol: "5мг/10", price: 7000 }, { vol: "10мг/10", price: 9900 }, { vol: "20мг/10", price: 23600 }] },
-      { name: "TB500 FRAG", type3d: "none", description: "Фрагмент.", variants: [{ vol: "10мг/10", price: 8700 }] },
-      { name: "GHK-CU", type3d: "none", description: "Медный пептид.", variants: [{ vol: "50мг/10", price: 4100 }, { vol: "100мг/10", price: 5100 }] },
-      { name: "GHK basik", type3d: "none", description: "Медный пептид.", variants: [{ vol: "50мг/10", price: 5400 }] },
-      { name: "AHK-CU", type3d: "none", description: "Медный пептид.", variants: [{ vol: "100мг/10", price: 7600 }] },
-      { name: "Glow", type3d: "none", description: "Комбинация.", variants: [{ vol: "70мг/10", price: 18700 }] },
-      { name: "Klow", type3d: "none", description: "Комбинация.", variants: [{ vol: "80мг/10", price: 22000 }] },
-      { name: "CJC-1295 (NO DAC)", type3d: "none", description: "Аналог GRF.", variants: [{ vol: "2мг/10", price: 5400 }, { vol: "5мг/10", price: 5900 }, { vol: "10мг/10", price: 13300 }] },
-      { name: "CJC-1295 + Ipamorelin 5мг", type3d: "none", description: "Комбинация.", variants: [{ vol: "10мг/10", price: 9900 }] },
-      { name: "CJC-1295 + Ipamorelin 10мг", type3d: "none", description: "Комбинация.", variants: [{ vol: "20мг/10", price: 17400 }] },
-      { name: "CJC-1295 (DAC)", type3d: "none", description: "Аналог GRF.", variants: [{ vol: "2мг/10", price: 9500 }, { vol: "5мг/10", price: 16200 }, { vol: "10мг/10", price: 30300 }] },
-      { name: "GHRP-2", type3d: "none", description: "Пептид.", variants: [{ vol: "5мг/10", price: 4200 }, { vol: "10мг/10", price: 6500 }] },
-      { name: "GHRP-6", type3d: "none", description: "Пептид.", variants: [{ vol: "5мг/10", price: 4200 }, { vol: "10мг/10", price: 6500 }] },
-      { name: "Ipamorelin", type3d: "none", description: "Пептид.", variants: [{ vol: "2мг/10", price: 4200 }, { vol: "5мг/10", price: 4600 }, { vol: "10мг/10", price: 7000 }] },
-      { name: "Hexarelin", type3d: "none", description: "Пептид.", variants: [{ vol: "2мг/10", price: 6600 }, { vol: "5мг/10", price: 9000 }, { vol: "10мг/10", price: 15300 }] },
-      { name: "Sermorelin", type3d: "none", description: "Аналог GRF.", variants: [{ vol: "2мг/10", price: 5100 }, { vol: "5мг/10", price: 8700 }, { vol: "10мг/10", price: 13700 }] },
-      { name: "Tesamorelin", type3d: "none", description: "Аналог GRF.", variants: [{ vol: "2мг/10", price: 6500 }, { vol: "5мг/10", price: 10400 }, { vol: "10мг/10", price: 13300 }, { vol: "20мг/10", price: 27800 }] },
-      { name: "Tesamorelin + Ipamorelin", type3d: "none", description: "Комбинация.", variants: [{ vol: "18мг/10", price: 22000 }] },
-      { name: "MGF", type3d: "none", description: "Пептид.", variants: [{ vol: "2мг/10", price: 5590 }] },
-      { name: "PEG MGF", type3d: "none", description: "Пептид.", variants: [{ vol: "2мг/10", price: 9800 }] },
-      { name: "HGH FRAGMENT", type3d: "none", description: "Фрагмент.", variants: [{ vol: "2мг/10", price: 6500 }, { vol: "5мг/10", price: 10400 }, { vol: "10мг/10", price: 16600 }] },
-      { name: "ACE-031", type3d: "none", description: "Пептид.", variants: [{ vol: "1мг/10", price: 7000 }, { vol: "5мг/10", price: 16600 }] },
-      { name: "AICAR", type3d: "none", description: "Соединение.", variants: [{ vol: "50мг/10", price: 7400 }] },
-      { name: "Adipotide", type3d: "none", description: "Пептид.", variants: [{ vol: "2мг/10", price: 9500 }, { vol: "5мг/10", price: 18200 }, { vol: "10мг/10", price: 22600 }] },
-      { name: "Semax", type3d: "none", description: "Пептид.", variants: [{ vol: "5мг/10", price: 5500 }, { vol: "10мг/10", price: 6600 }, { vol: "30мг/10", price: 14500 }] },
-      { name: "Selank", type3d: "none", description: "Пептид.", variants: [{ vol: "5мг/10", price: 5500 }, { vol: "10мг/10", price: 7200 }, { vol: "30мг/10", price: 14500 }] },
-      { name: "Oxytocin", type3d: "none", description: "Пептид.", variants: [{ vol: "5мг/10", price: 5800 }, { vol: "10мг/10", price: 7500 }] },
-      { name: "Epithalon", type3d: "none", description: "Пептид.", variants: [{ vol: "10мг/10", price: 5600 }, { vol: "40мг/10", price: 12000 }, { vol: "50мг/10", price: 14500 }] },
-      { name: "DSIP", type3d: "none", description: "Пептид.", variants: [{ vol: "5мг/10", price: 5800 }, { vol: "10мг/10", price: 8300 }, { vol: "15мг/10", price: 9900 }] },
-      { name: "MT-2", type3d: "none", description: "Пептид.", variants: [{ vol: "5мг/10", price: 6200 }, { vol: "10мг/10", price: 6700 }] },
-      { name: "PT-141", type3d: "none", description: "Пептид.", variants: [{ vol: "10мг/10", price: 7400 }] },
-      { name: "Gonadorelin", type3d: "none", description: "Пептид.", variants: [{ vol: "2мг/10", price: 5100 }] },
-      { name: "HCG", type3d: "none", description: "Гонадотропин.", variants: [{ vol: "10.000IU/10", price: 14900 }, { vol: "5000UI/10", price: 8700 }, { vol: "2000UI/10", price: 6500 }] },
-      { name: "HMG", type3d: "none", description: "Гонадотропин.", variants: [{ vol: "75UI/10", price: 7900 }] },
-      { name: "EPO", type3d: "none", description: "Эритропоэтин.", variants: [{ vol: "3000UI/5", price: 11200 }] },
-      { name: "IGF-1LR3", type3d: "none", description: "Фактор роста.", variants: [{ vol: "0.1мг/10", price: 5900 }, { vol: "1мг/10", price: 19500 }] },
-      { name: "IGF-DES", type3d: "none", description: "Фактор роста.", variants: [{ vol: "2мг/10", price: 7000 }] },
-      { name: "MOTS-c", type3d: "none", description: "Пептид.", variants: [{ vol: "10мг/10", price: 5800 }, { vol: "20мг/10", price: 12800 }, { vol: "40мг/10", price: 17800 }] },
-      { name: "NAD+", type3d: "none", description: "Кофермент.", variants: [{ vol: "500мг/10", price: 7000 }, { vol: "1000мг/10", price: 10000 }] },
-      { name: "5-amino-1mq", type3d: "none", description: "Соединение.", variants: [{ vol: "5мг/10", price: 5600 }, { vol: "10мг/10", price: 6500 }, { vol: "50мг/10", price: 9100 }] },
-      { name: "ARA-290", type3d: "none", description: "Пептид.", variants: [{ vol: "10мг/10", price: 8300 }] },
-      { name: "Snap-8", type3d: "none", description: "Пептид.", variants: [{ vol: "10мг/10", price: 5800 }] },
-      { name: "Cerebrolysin", type3d: "none", description: "Пептид.", variants: [{ vol: "60мг/10", price: 5000 }] },
-      { name: "KPV", type3d: "none", description: "Пептид.", variants: [{ vol: "10мг/10", price: 7500 }] },
-      { name: "Adamax", type3d: "none", description: "Пептид.", variants: [{ vol: "5мг/10", price: 16600 }] },
-      { name: "Pinealon", type3d: "none", description: "Пептид.", variants: [{ vol: "5мг/10", price: 5800 }, { vol: "10мг/10", price: 8300 }, { vol: "20мг/10", price: 12800 }] },
-      { name: "PHC-27", type3d: "none", description: "Пептид.", variants: [{ vol: "5мг/10", price: 7500 }, { vol: "10мг/10", price: 11600 }] },
-      { name: "Testagen", type3d: "none", description: "Пептид.", variants: [{ vol: "10мг/10", price: 9200 }, { vol: "20мг/10", price: 13700 }] },
-      { name: "Humanin", type3d: "none", description: "Пептид.", variants: [{ vol: "10мг/10", price: 20780 }] },
-      { name: "Triptorelin", type3d: "none", description: "Пептид.", variants: [{ vol: "2мг/10", price: 5400 }] },
-      { name: "Bronchogen / Cardiogen", type3d: "none", description: "Пептиды.", variants: [{ vol: "20мг/10", price: 11000 }] },
-      { name: "Matrixyl", type3d: "none", description: "Пептид.", variants: [{ vol: "10мг/10", price: 4900 }] },
-      { name: "SS-31", type3d: "none", description: "Пептид.", variants: [{ vol: "10мг/10", price: 9100 }, { vol: "25мг/10", price: 20300 }, { vol: "50мг/10", price: 26000 }] },
-      { name: "KissPeptin-10", type3d: "none", description: "Пептид.", variants: [{ vol: "5мг/10", price: 6500 }, { vol: "10мг/10", price: 8300 }] },
-      { name: "Thymalin", type3d: "none", description: "Пептид.", variants: [{ vol: "10мг/10", price: 8300 }] },
-      { name: "Thymosin Alpha-1", type3d: "none", description: "Пептид.", variants: [{ vol: "2мг/10", price: 6300 }, { vol: "5мг/10", price: 9800 }, { vol: "10мг/10", price: 16200 }] },
-      { name: "FOXO4", type3d: "none", description: "Пептид.", variants: [{ vol: "10мг/10", price: 28600 }] },
-      { name: "Melatonin", type3d: "none", description: "Пептид.", variants: [{ vol: "10мг/10", price: 8300 }] },
-      { name: "Glutathione", type3d: "none", description: "Пептид.", variants: [{ vol: "1500мг/10", price: 8700 }] },
-      { name: "Бактерицидная вода", type3d: "none", description: "Стерильная вода.", variants: [{ vol: "3мл/10", price: 2600 }, { vol: "5мл/10", price: 2800 }, { vol: "10мл/10", price: 3100 }] },
-      { name: "Шприцы 100 штук", type3d: "none", description: "Инсулиновые шприцы.", variants: [{ vol: "100шт", price: 1500 }] }
+      { name: "Semaglutide", type3d: "none", description: "Агонист GLP-1.", descriptionLong: "Агонист GLP-1 пролонгированного действия. Снижает аппетит, улучшает контроль глюкозы, способствует снижению веса. Поставляется во флаконах, 10 штук в упаковке.", variants: [{ vol: "2мг/10", price: 4300 }, { vol: "5мг/10", price: 4800 }, { vol: "10мг/10", price: 5900 }, { vol: "15мг/10", price: 6900 }, { vol: "20мг/10", price: 7900 }, { vol: "30мг/10", price: 8700 }] },
+      { name: "Tirzepatide", type3d: "none", description: "Двойной агонист GIP/GLP-1.", descriptionLong: "Двойной агонист GIP/GLP-1. Один из самых эффективных пептидов для снижения веса. Доступен в широком диапазоне дозировок от 5 до 120 мг.", variants: [{ vol: "5мг/10", price: 5100 }, { vol: "10мг/10", price: 5500 }, { vol: "15мг/10", price: 7000 }, { vol: "20мг/10", price: 8300 }, { vol: "30мг/10", price: 9000 }, { vol: "40мг/10", price: 12800 }, { vol: "50мг/10", price: 15300 }, { vol: "60мг/10", price: 16600 }, { vol: "70мг/11", price: 20300 }, { vol: "80мг/11", price: 21600 }, { vol: "90мг/11", price: 24500 }, { vol: "100мг/11", price: 25300 }, { vol: "110мг/12", price: 27800 }, { vol: "120мг/10", price: 28500 }] },
+      { name: "Retatrutide", type3d: "none", description: "Тройной агонист.", descriptionLong: "Тройной агонист GLP-1/GIP/глюкагон. Максимально мощный пептид для жиросжигания. Дозировки от 5 до 60 мг.", variants: [{ vol: "5мг/10", price: 5800 }, { vol: "10мг/10", price: 6600 }, { vol: "15мг/10", price: 9600 }, { vol: "20мг/10", price: 10000 }, { vol: "30мг/10", price: 15300 }, { vol: "40мг/10", price: 18700 }, { vol: "50мг/10", price: 21200 }, { vol: "60мг/10", price: 23700 }] },
+      { name: "Cagrilintide", type3d: "none", description: "Аналог амилина.", descriptionLong: "Аналог амилина пролонгированного действия. Снижает аппетит, работает в комбинации с GLP-1. 5, 10 и 20 мг.", variants: [{ vol: "5мг/10", price: 9800 }, { vol: "10мг/10", price: 15800 }, { vol: "20мг/10", price: 22100 }] },
+      { name: "Cagrilintide + Semaglutide", type3d: "none", description: "Комбинация.", descriptionLong: "Комбинация амилинового аналога и GLP-1. Синергия по аппетиту и весу. 10 мг, 10 флаконов.", variants: [{ vol: "10мг/10", price: 16200 }] },
+      { name: "Cagrilintide + Retatrutide", type3d: "none", description: "Комбинация.", descriptionLong: "Комбинация двух мощных пептидов для максимального жиросжигания. 10 мг, 10 флаконов.", variants: [{ vol: "10мг/10", price: 15300 }] },
+      { name: "Mazdutide", type3d: "none", description: "Агонист GLP-1.", descriptionLong: "Агонист GLP-1/глюкагона. Снижение веса и улучшение метаболизма. 5 и 10 мг.", variants: [{ vol: "5мг/10", price: 12000 }, { vol: "10мг/10", price: 19500 }] },
+      { name: "Survodutide", type3d: "none", description: "Агонист GLP-1.", descriptionLong: "Двойной агонист GLP-1/глюкагона. Исследовательский пептид для жиросжигания. 10 мг.", variants: [{ vol: "10мг/10", price: 24500 }] },
+      { name: "Liraglutide", type3d: "none", description: "Агонист GLP-1.", descriptionLong: "Агонист GLP-1 короткого действия. Контроль аппетита и веса. 5 и 10 мг.", variants: [{ vol: "5мг/10", price: 18200 }, { vol: "10мг/10", price: 19800 }] },
+      { name: "GLP-1", type3d: "none", description: "Пептид.", descriptionLong: "Пептид GLP-1. Базовый агонист для контроля аппетита. 5 мг, 10 флаконов.", variants: [{ vol: "5мг/10", price: 11200 }] },
+      { name: "BPC-157", type3d: "none", description: "Пептид.", descriptionLong: "Пептид BPC-157 для восстановления тканей, связок и ЖКТ. Один из самых популярных пептидов. 5, 10 и 20 мг.", variants: [{ vol: "5мг/10", price: 5000 }, { vol: "10мг/10", price: 5800 }, { vol: "20мг/10", price: 11200 }] },
+      { name: "BPC-157 5мг + TB500 5мг", type3d: "none", description: "Комбинация.", descriptionLong: "Комбинация пептидов для восстановления. Совместное действие на ткани и связки. 10 мг, 10 флаконов.", variants: [{ vol: "10мг/10", price: 9500 }] },
+      { name: "BPC-157 10мг + TB500 10мг", type3d: "none", description: "Комбинация.", descriptionLong: "Усиленная комбинация BPC-157 и TB-500. 20 мг, 10 флаконов.", variants: [{ vol: "20мг/10", price: 16600 }] },
+      { name: "TB500", type3d: "none", description: "Пептид.", descriptionLong: "Пептид TB-500 (тимозин бета-4). Восстановление тканей, подвижность, заживление. 2, 5, 10 и 20 мг.", variants: [{ vol: "2мг/10", price: 5600 }, { vol: "5мг/10", price: 7000 }, { vol: "10мг/10", price: 9900 }, { vol: "20мг/10", price: 23600 }] },
+      { name: "TB500 FRAG", type3d: "none", description: "Фрагмент.", descriptionLong: "Фрагмент TB-500. Работает с подвижностью и восстановлением. 10 мг, 10 флаконов.", variants: [{ vol: "10мг/10", price: 8700 }] },
+      { name: "GHK-CU", type3d: "none", description: "Медный пептид.", descriptionLong: "Медный трипептид GHK-Cu. Стимулирует коллаген, улучшает качество кожи и волос, ускоряет заживление. 50 и 100 мг.", variants: [{ vol: "50мг/10", price: 4100 }, { vol: "100мг/10", price: 5100 }] },
+      { name: "GHK basik", type3d: "none", description: "Медный пептид.", descriptionLong: "Базовая форма GHK-Cu. Поддержка кожи и соединительной ткани. 50 мг, 10 флаконов.", variants: [{ vol: "50мг/10", price: 5400 }] },
+      { name: "AHK-CU", type3d: "none", description: "Медный пептид.", descriptionLong: "Медный пептид AHK-Cu. Работа с волосами и кожей головы. 100 мг, 10 флаконов.", variants: [{ vol: "100мг/10", price: 7600 }] },
+      { name: "Glow", type3d: "none", description: "Комбинация.", descriptionLong: "Комплексный пептидный коктейль для кожи и восстановления. 70 мг, 10 флаконов.", variants: [{ vol: "70мг/10", price: 18700 }] },
+      { name: "Klow", type3d: "none", description: "Комбинация.", descriptionLong: "Комплексный пептидный коктейль для восстановления и регенерации. 80 мг, 10 флаконов.", variants: [{ vol: "80мг/10", price: 22000 }] },
+      { name: "CJC-1295 (NO DAC)", type3d: "none", description: "Аналог GRF.", descriptionLong: "Аналог GRF без DAC. Стимулирует выброс гормона роста, короткий срок действия. 2, 5 и 10 мг.", variants: [{ vol: "2мг/10", price: 5400 }, { vol: "5мг/10", price: 5900 }, { vol: "10мг/10", price: 13300 }] },
+      { name: "CJC-1295 + Ipamorelin 5мг", type3d: "none", description: "Комбинация.", descriptionLong: "Классическая комбинация для стимуляции гормона роста. 5 мг + 5 мг, 10 флаконов.", variants: [{ vol: "10мг/10", price: 9900 }] },
+      { name: "CJC-1295 + Ipamorelin 10мг", type3d: "none", description: "Комбинация.", descriptionLong: "Усиленная комбинация CJC-1295 и Ipamorelin. 10 мг + 10 мг, 10 флаконов.", variants: [{ vol: "20мг/10", price: 17400 }] },
+      { name: "CJC-1295 (DAC)", type3d: "none", description: "Аналог GRF.", descriptionLong: "Аналог GRF с DAC. Пролонгированное действие, стабильный уровень гормона роста. 2, 5 и 10 мг.", variants: [{ vol: "2мг/10", price: 9500 }, { vol: "5мг/10", price: 16200 }, { vol: "10мг/10", price: 30300 }] },
+      { name: "GHRP-2", type3d: "none", description: "Пептид.", descriptionLong: "Пептид GHRP-2. Стимулирует секрецию гормона роста. 5 и 10 мг.", variants: [{ vol: "5мг/10", price: 4200 }, { vol: "10мг/10", price: 6500 }] },
+      { name: "GHRP-6", type3d: "none", description: "Пептид.", descriptionLong: "Пептид GHRP-6. Стимулирует гормон роста и аппетит. 5 и 10 мг.", variants: [{ vol: "5мг/10", price: 4200 }, { vol: "10мг/10", price: 6500 }] },
+      { name: "Ipamorelin", type3d: "none", description: "Пептид.", descriptionLong: "Селективный секретагог гормона роста. Мягкий профиль, без скачков аппетита. 2, 5 и 10 мг.", variants: [{ vol: "2мг/10", price: 4200 }, { vol: "5мг/10", price: 4600 }, { vol: "10мг/10", price: 7000 }] },
+      { name: "Hexarelin", type3d: "none", description: "Пептид.", descriptionLong: "Мощный секретагог гормона роста. Короткое действие. 2, 5 и 10 мг.", variants: [{ vol: "2мг/10", price: 6600 }, { vol: "5мг/10", price: 9000 }, { vol: "10мг/10", price: 15300 }] },
+      { name: "Sermorelin", type3d: "none", description: "Аналог GRF.", descriptionLong: "Аналог GRF. Стимулирует собственную секрецию гормона роста. 2, 5 и 10 мг.", variants: [{ vol: "2мг/10", price: 5100 }, { vol: "5мг/10", price: 8700 }, { vol: "10мг/10", price: 13700 }] },
+      { name: "Tesamorelin", type3d: "none", description: "Аналог GRF.", descriptionLong: "Аналог GRF с акцентом на снижение висцерального жира. 2, 5, 10 и 20 мг.", variants: [{ vol: "2мг/10", price: 6500 }, { vol: "5мг/10", price: 10400 }, { vol: "10мг/10", price: 13300 }, { vol: "20мг/10", price: 27800 }] },
+      { name: "Tesamorelin + Ipamorelin", type3d: "none", description: "Комбинация.", descriptionLong: "Комбинация для жиросжигания и гормона роста. 18 мг, 10 флаконов.", variants: [{ vol: "18мг/10", price: 22000 }] },
+      { name: "MGF", type3d: "none", description: "Пептид.", descriptionLong: "Механический фактор роста. Локальная стимуляция мышц. 2 мг, 10 флаконов.", variants: [{ vol: "2мг/10", price: 5590 }] },
+      { name: "PEG MGF", type3d: "none", description: "Пептид.", descriptionLong: "Пролонгированная форма MGF. Более длительное действие. 2 мг, 10 флаконов.", variants: [{ vol: "2мг/10", price: 9800 }] },
+      { name: "HGH FRAGMENT", type3d: "none", description: "Фрагмент.", descriptionLong: "Фрагмент гормона роста 176-191. Жиросжигание без влияния на уровень GH. 2, 5 и 10 мг.", variants: [{ vol: "2мг/10", price: 6500 }, { vol: "5мг/10", price: 10400 }, { vol: "10мг/10", price: 16600 }] },
+      { name: "ACE-031", type3d: "none", description: "Пептид.", descriptionLong: "Ингибитор миостатина. Исследовательский пептид для мышечной массы. 1 и 5 мг.", variants: [{ vol: "1мг/10", price: 7000 }, { vol: "5мг/10", price: 16600 }] },
+      { name: "AICAR", type3d: "none", description: "Соединение.", descriptionLong: "Активатор AMPK. Повышает выносливость и окисление жиров. 50 мг, 10 флаконов.", variants: [{ vol: "50мг/10", price: 7400 }] },
+      { name: "Adipotide", type3d: "none", description: "Пептид.", descriptionLong: "Пептид, нацеленный на сосуды жировой ткани. Экспериментальное жиросжигание. 2, 5 и 10 мг.", variants: [{ vol: "2мг/10", price: 9500 }, { vol: "5мг/10", price: 18200 }, { vol: "10мг/10", price: 22600 }] },
+      { name: "Semax", type3d: "none", description: "Пептид.", descriptionLong: "Ноотропный пептид. Улучшает концентрацию, память и ясность мышления. 5, 10 и 30 мг.", variants: [{ vol: "5мг/10", price: 5500 }, { vol: "10мг/10", price: 6600 }, { vol: "30мг/10", price: 14500 }] },
+      { name: "Selank", type3d: "none", description: "Пептид.", descriptionLong: "Анксиолитический пептид. Снижает тревожность, улучшает настроение. 5, 10 и 30 мг.", variants: [{ vol: "5мг/10", price: 5500 }, { vol: "10мг/10", price: 7200 }, { vol: "30мг/10", price: 14500 }] },
+      { name: "Oxytocin", type3d: "none", description: "Пептид.", descriptionLong: "Окситоцин. Влияет на социальное поведение, привязанность и либидо. 5 и 10 мг.", variants: [{ vol: "5мг/10", price: 5800 }, { vol: "10мг/10", price: 7500 }] },
+      { name: "Epithalon", type3d: "none", description: "Пептид.", descriptionLong: "Пептид эпифиза. Исследуется в контексте теломер и долголетия. 10, 40 и 50 мг.", variants: [{ vol: "10мг/10", price: 5600 }, { vol: "40мг/10", price: 12000 }, { vol: "50мг/10", price: 14500 }] },
+      { name: "DSIP", type3d: "none", description: "Пептид.", descriptionLong: "Пептид, улучшающий качество сна. Способствует восстановлению. 5, 10 и 15 мг.", variants: [{ vol: "5мг/10", price: 5800 }, { vol: "10мг/10", price: 8300 }, { vol: "15мг/10", price: 9900 }] },
+      { name: "MT-2", type3d: "none", description: "Пептид.", descriptionLong: "Меланотан-2. Усиливает пигментацию кожи и либидо. 5 и 10 мг.", variants: [{ vol: "5мг/10", price: 6200 }, { vol: "10мг/10", price: 6700 }] },
+      { name: "PT-141", type3d: "none", description: "Пептид.", descriptionLong: "Бремеланотид. Стимулирует либидо и сексуальную активность. 10 мг, 10 флаконов.", variants: [{ vol: "10мг/10", price: 7400 }] },
+      { name: "Gonadorelin", type3d: "none", description: "Пептид.", descriptionLong: "Аналог гонадотропин-рилизинг-гормона. Стимулирует ЛГ и ФСГ. 2 мг.", variants: [{ vol: "2мг/10", price: 5100 }] },
+      { name: "HCG", type3d: "none", description: "Гонадотропин.", descriptionLong: "Хорионический гонадотропин. Поддержка функции яичек и фертильности. 2000, 5000 и 10000 МЕ.", variants: [{ vol: "10.000IU/10", price: 14900 }, { vol: "5000UI/10", price: 8700 }, { vol: "2000UI/10", price: 6500 }] },
+      { name: "HMG", type3d: "none", description: "Гонадотропин.", descriptionLong: "Менопаузальный гонадотропин. Стимуляция сперматогенеза. 75 МЕ.", variants: [{ vol: "75UI/10", price: 7900 }] },
+      { name: "EPO", type3d: "none", description: "Эритропоэтин.", descriptionLong: "Эритропоэтин. Стимулирует выработку эритроцитов, повышает выносливость. 3000 МЕ.", variants: [{ vol: "3000UI/5", price: 11200 }] },
+      { name: "IGF-1LR3", type3d: "none", description: "Фактор роста.", descriptionLong: "Пролонгированный инсулиноподобный фактор роста. Мышечная гипертрофия. 0,1 и 1 мг.", variants: [{ vol: "0.1мг/10", price: 5900 }, { vol: "1мг/10", price: 19500 }] },
+      { name: "IGF-DES", type3d: "none", description: "Фактор роста.", descriptionLong: "Короткий аналог IGF-1. Локальное действие на мышцы. 2 мг.", variants: [{ vol: "2мг/10", price: 7000 }] },
+      { name: "MOTS-c", type3d: "none", description: "Пептид.", descriptionLong: "Митохондриальный пептид. Повышает метаболизм, выносливость и жиросжигание. 10, 20 и 40 мг.", variants: [{ vol: "10мг/10", price: 5800 }, { vol: "20мг/10", price: 12800 }, { vol: "40мг/10", price: 17800 }] },
+      { name: "NAD+", type3d: "none", description: "Кофермент.", descriptionLong: "Кофермент NAD+. Поддержка митохондрий, энергии и антистарения. 500 и 1000 мг.", variants: [{ vol: "500мг/10", price: 7000 }, { vol: "1000мг/10", price: 10000 }] },
+      { name: "5-amino-1mq", type3d: "none", description: "Соединение.", descriptionLong: "Ингибитор NNMT. Снижение жировой массы, метаболическая поддержка. 5, 10 и 50 мг.", variants: [{ vol: "5мг/10", price: 5600 }, { vol: "10мг/10", price: 6500 }, { vol: "50мг/10", price: 9100 }] },
+      { name: "ARA-290", type3d: "none", description: "Пептид.", descriptionLong: "Пептид, связанный с репарацией тканей и обезболиванием. 10 мг.", variants: [{ vol: "10мг/10", price: 8300 }] },
+      { name: "Snap-8", type3d: "none", description: "Пептид.", descriptionLong: "Пептид для снижения мимических морщин. 10 мг, 10 флаконов.", variants: [{ vol: "10мг/10", price: 5800 }] },
+      { name: "Cerebrolysin", type3d: "none", description: "Пептид.", descriptionLong: "Нейропептидный комплекс. Поддержка мозга и восстановление. 60 мг.", variants: [{ vol: "60мг/10", price: 5000 }] },
+      { name: "KPV", type3d: "none", description: "Пептид.", descriptionLong: "Пептид KPV. Противовоспалительное действие. 10 мг.", variants: [{ vol: "10мг/10", price: 7500 }] },
+      { name: "Adamax", type3d: "none", description: "Пептид.", descriptionLong: "Пептид ADAMAX. Ноотропное и нейропротекторное действие. 5 мг.", variants: [{ vol: "5мг/10", price: 16600 }] },
+      { name: "Pinealon", type3d: "none", description: "Пептид.", descriptionLong: "Пептид эпифиза. Поддержка нейроэндокринной системы. 5, 10 и 20 мг.", variants: [{ vol: "5мг/10", price: 5800 }, { vol: "10мг/10", price: 8300 }, { vol: "20мг/10", price: 12800 }] },
+      { name: "PHC-27", type3d: "none", description: "Пептид.", descriptionLong: "Пептид PHC-27. Исследовательское соединение. 5 и 10 мг.", variants: [{ vol: "5мг/10", price: 7500 }, { vol: "10мг/10", price: 11600 }] },
+      { name: "Testagen", type3d: "none", description: "Пептид.", descriptionLong: "Пептид для поддержки тестостероновой оси. 10 и 20 мг.", variants: [{ vol: "10мг/10", price: 9200 }, { vol: "20мг/10", price: 13700 }] },
+      { name: "Humanin", type3d: "none", description: "Пептид.", descriptionLong: "Митохондриальный пептид. Цитопротекция и долголетие. 10 мг.", variants: [{ vol: "10мг/10", price: 20780 }] },
+      { name: "Triptorelin", type3d: "none", description: "Пептид.", descriptionLong: "Агонист ГнРГ. Применяется в протоколах восстановления оси. 2 мг.", variants: [{ vol: "2мг/10", price: 5400 }] },
+      { name: "Bronchogen / Cardiogen", type3d: "none", description: "Пептиды.", descriptionLong: "Пептиды для бронхов и сердца. Поддержка органов. 20 мг.", variants: [{ vol: "20мг/10", price: 11000 }] },
+      { name: "Matrixyl", type3d: "none", description: "Пептид.", descriptionLong: "Пептид Matrixyl. Стимуляция коллагена и улучшение кожи. 10 мг.", variants: [{ vol: "10мг/10", price: 4900 }] },
+      { name: "SS-31", type3d: "none", description: "Пептид.", descriptionLong: "Митохондриально-таргетный пептид. Энергия и антиоксидантная защита. 10, 25 и 50 мг.", variants: [{ vol: "10мг/10", price: 9100 }, { vol: "25мг/10", price: 20300 }, { vol: "50мг/10", price: 26000 }] },
+      { name: "KissPeptin-10", type3d: "none", description: "Пептид.", descriptionLong: "Пептид Kisspeptin-10. Стимуляция репродуктивной оси. 5 и 10 мг.", variants: [{ vol: "5мг/10", price: 6500 }, { vol: "10мг/10", price: 8300 }] },
+      { name: "Thymalin", type3d: "none", description: "Пептид.", descriptionLong: "Пептид тимуса. Поддержка иммунитета. 10 мг.", variants: [{ vol: "10мг/10", price: 8300 }] },
+      { name: "Thymosin Alpha-1", type3d: "none", description: "Пептид.", descriptionLong: "Тимозин альфа-1. Иммуномодулятор. 2, 5 и 10 мг.", variants: [{ vol: "2мг/10", price: 6300 }, { vol: "5мг/10", price: 9800 }, { vol: "10мг/10", price: 16200 }] },
+      { name: "FOXO4", type3d: "none", description: "Пептид.", descriptionLong: "Пептид FOXO4-DRI. Исследовательское соединение для сенолитического действия. 10 мг.", variants: [{ vol: "10мг/10", price: 28600 }] },
+      { name: "Melatonin", type3d: "none", description: "Пептид.", descriptionLong: "Мелатонин в инъекционной форме. Регуляция сна. 10 мг.", variants: [{ vol: "10мг/10", price: 8300 }] },
+      { name: "Glutathione", type3d: "none", description: "Пептид.", descriptionLong: "Глутатион. Мощный антиоксидант, детоксикация и поддержка печени. 1500 мг.", variants: [{ vol: "1500мг/10", price: 8700 }] },
+      { name: "Бактерицидная вода", type3d: "none", description: "Стерильная вода.", descriptionLong: "Стерильная бактерицидная вода. Для разведения пептидов и растворов. 3, 5 и 10 мл.", variants: [{ vol: "3мл/10", price: 2600 }, { vol: "5мл/10", price: 2800 }, { vol: "10мл/10", price: 3100 }] },
+      { name: "Шприцы 100 штук", type3d: "none", description: "Инсулиновые шприцы.", descriptionLong: "Инсулиновые шприцы. 100 штук в упаковке.", variants: [{ vol: "100шт", price: 1500 }] }
     ]
   },
   {
     name: "ШПРИЦ-РУЧКИ",
     products: [
-      { name: "Reta Gen / Ретатрутид", type3d: "none", description: "Шприц-ручка.", variants: [{ vol: "1 шт", price: 15500 }] },
-      { name: "SS-31 + Mots-C", type3d: "none", description: "Шприц-ручка.", variants: [{ vol: "1 шт", price: 15500 }] },
-      { name: "EloraGen", type3d: "none", description: "Шприц-ручка.", variants: [{ vol: "1 шт", price: 28000 }] },
-      { name: "OsteoGen", type3d: "none", description: "Шприц-ручка.", variants: [{ vol: "1 шт", price: 27000 }] },
-      { name: "PNC-27", type3d: "none", description: "Шприц-ручка.", variants: [{ vol: "1 шт", price: 31500 }] },
-      { name: "Ipamorelin + CJC-1295", type3d: "none", description: "Шприц-ручка.", variants: [{ vol: "1 шт", price: 14500 }] },
-      { name: "Klow", type3d: "none", description: "Шприц-ручка.", variants: [{ vol: "1 шт", price: 13000 }] },
-      { name: "5-Amino-1MQ + Mots-C + SS-31", type3d: "none", description: "Шприц-ручка.", variants: [{ vol: "1 шт", price: 16000 }] },
-      { name: "CBL-514", type3d: "none", description: "Шприц-ручка.", variants: [{ vol: "1 шт", price: 21500 }] },
-      { name: "ARA-290", type3d: "none", description: "Шприц-ручка.", variants: [{ vol: "1 шт", price: 14000 }] },
-      { name: "MesoGen", type3d: "none", description: "Шприц-ручка.", variants: [{ vol: "1 шт", price: 15500 }] },
-      { name: "Somatomedin (IGF-1)", type3d: "none", description: "Шприц-ручка.", variants: [{ vol: "1 шт", price: 20500 }] },
-      { name: "Thymosin Alpha-1", type3d: "none", description: "Шприц-ручка.", variants: [{ vol: "1 шт", price: 17000 }] },
-      { name: "SLU-PP-332", type3d: "none", description: "Шприц-ручка.", variants: [{ vol: "1 шт", price: 16000 }] },
-      { name: "Ipamorelin + CJC-1295", type3d: "none", description: "Шприц-ручка.", variants: [{ vol: "1 шт", price: 13900 }] },
-      { name: "Mots-C", type3d: "none", description: "Шприц-ручка.", variants: [{ vol: "1 шт", price: 11000 }] },
-      { name: "Epobis", type3d: "none", description: "Шприц-ручка.", variants: [{ vol: "1 шт", price: 15200 }] },
-      { name: "Relax Time", type3d: "none", description: "Шприц-ручка.", variants: [{ vol: "1 шт", price: 11500 }] },
-      { name: "NAD+", type3d: "none", description: "Шприц-ручка.", variants: [{ vol: "1 шт", price: 11000 }] },
-      { name: "AxisGen HPG", type3d: "none", description: "Шприц-ручка.", variants: [{ vol: "1 шт", price: 15000 }] },
-      { name: "BPC-157 + GHK-Cu", type3d: "none", description: "Шприц-ручка.", variants: [{ vol: "1 шт", price: 11000 }] },
-      { name: "N-Acetyl Epitalon Amidate", type3d: "none", description: "Шприц-ручка.", variants: [{ vol: "1 шт", price: 8500 }] },
-      { name: "P-21", type3d: "none", description: "Шприц-ручка.", variants: [{ vol: "1 шт", price: 13500 }] },
-      { name: "SS-31", type3d: "none", description: "Шприц-ручка.", variants: [{ vol: "1 шт", price: 9500 }] },
-      { name: "РТ-141", type3d: "none", description: "Шприц-ручка.", variants: [{ vol: "1 шт", price: 10000 }] },
-      { name: "PEG-MGF", type3d: "none", description: "Шприц-ручка.", variants: [{ vol: "1 шт", price: 10000 }] },
-      { name: "AOD-9604", type3d: "none", description: "Шприц-ручка.", variants: [{ vol: "1 шт", price: 17000 }] },
-      { name: "RetaGen Ultra", type3d: "none", description: "Шприц-ручка.", variants: [{ vol: "1 шт", price: 21500 }] },
-      { name: "TirzeGen", type3d: "none", description: "Шприц-ручка.", variants: [{ vol: "1 шт", price: 13500 }] },
-      { name: "5-amino-1MQ", type3d: "none", description: "Шприц-ручка.", variants: [{ vol: "1 шт", price: 9000 }] },
-      { name: "AICAR", type3d: "none", description: "Шприц-ручка.", variants: [{ vol: "1 шт", price: 11000 }] },
-      { name: "BPC-157 + TB-500", type3d: "none", description: "Шприц-ручка.", variants: [{ vol: "1 шт", price: 9500 }] },
-      { name: "Cagrilintide", type3d: "none", description: "Шприц-ручка.", variants: [{ vol: "1 шт", price: 10500 }] },
-      { name: "BPC-157 + KPV", type3d: "none", description: "Шприц-ручка.", variants: [{ vol: "1 шт", price: 11900 }] },
-      { name: "S-TWO", type3d: "none", description: "Шприц-ручка.", variants: [{ vol: "1 шт", price: 9000 }] },
-      { name: "TirzGen Ultra", type3d: "none", description: "Шприц-ручка.", variants: [{ vol: "1 шт", price: 17000 }] },
-      { name: "SemaGen", type3d: "none", description: "Шприц-ручка.", variants: [{ vol: "1 шт", price: 7500 }] },
-      { name: "LL-37", type3d: "none", description: "Шприц-ручка.", variants: [{ vol: "1 шт", price: 10000 }] },
-      { name: "Melanotan 2", type3d: "none", description: "Шприц-ручка.", variants: [{ vol: "1 шт", price: 7500 }] },
-      { name: "AHK-Cu", type3d: "none", description: "Шприц-ручка.", variants: [{ vol: "1 шт", price: 7000 }] },
-      { name: "Glow", type3d: "none", description: "Шприц-ручка.", variants: [{ vol: "1 шт", price: 11500 }] },
-      { name: "BPC-157", type3d: "none", description: "Шприц-ручка.", variants: [{ vol: "1 шт", price: 9500 }] },
-      { name: "TB-500", type3d: "none", description: "Шприц-ручка.", variants: [{ vol: "1 шт", price: 9500 }] },
-      { name: "DIHEXA", type3d: "none", description: "Шприц-ручка.", variants: [{ vol: "1 шт", price: 10500 }] },
-      { name: "Adipotide", type3d: "none", description: "Шприц-ручка.", variants: [{ vol: "1 шт", price: 10500 }] },
-      { name: "GHK-Cu", type3d: "none", description: "Шприц-ручка.", variants: [{ vol: "1 шт", price: 7300 }] },
-      { name: "SNAP-8", type3d: "none", description: "Шприц-ручка.", variants: [{ vol: "1 шт", price: 7500 }] },
-      { name: "Epitalon", type3d: "none", description: "Шприц-ручка.", variants: [{ vol: "1 шт", price: 6000 }] },
-      { name: "Kisspeptin-10", type3d: "none", description: "Шприц-ручка.", variants: [{ vol: "1 шт", price: 7500 }] },
-      { name: "LIVAGEN", type3d: "none", description: "Шприц-ручка.", variants: [{ vol: "1 шт", price: 7000 }] },
-      { name: "CarniGen", type3d: "none", description: "Шприц-ручка.", variants: [{ vol: "1 шт", price: 5900 }] },
-      { name: "Многоразовая шприц-ручка", type3d: "none", description: "Многоразовая ручка.", variants: [{ vol: "1 шт", price: 5000 }] }
+      { name: "Reta Gen / Ретатрутид", type3d: "none", description: "Шприц-ручка.", descriptionLong: "Шприц-ручка с ретатрутидом. Готовое решение для жиросжигания. 1 штука.", variants: [{ vol: "1 шт", price: 15500 }] },
+      { name: "SS-31 + Mots-C", type3d: "none", description: "Шприц-ручка.", descriptionLong: "Шприц-ручка с комбинацией SS-31 и Mots-C. Митохондриальная поддержка. 1 штука.", variants: [{ vol: "1 шт", price: 15500 }] },
+      { name: "EloraGen", type3d: "none", description: "Шприц-ручка.", descriptionLong: "Шприц-ручка EloraGen. Омолаживающий комплекс. 1 штука.", variants: [{ vol: "1 шт", price: 28000 }] },
+      { name: "OsteoGen", type3d: "none", description: "Шприц-ручка.", descriptionLong: "Шприц-ручка OsteoGen. Поддержка костной ткани. 1 штука.", variants: [{ vol: "1 шт", price: 27000 }] },
+      { name: "PNC-27", type3d: "none", description: "Шприц-ручка.", descriptionLong: "Шприц-ручка PNC-27. Исследовательский пептид. 1 штука.", variants: [{ vol: "1 шт", price: 31500 }] },
+      { name: "Ipamorelin + CJC-1295", type3d: "none", description: "Шприц-ручка.", descriptionLong: "Шприц-ручка для стимуляции гормона роста. 1 штука.", variants: [{ vol: "1 шт", price: 14500 }] },
+      { name: "Klow", type3d: "none", description: "Шприц-ручка.", descriptionLong: "Шприц-ручка Klow. Комплексный пептидный коктейль. 1 штука.", variants: [{ vol: "1 шт", price: 13000 }] },
+      { name: "5-Amino-1MQ + Mots-C + SS-31", type3d: "none", description: "Шприц-ручка.", descriptionLong: "Шприц-ручка с тройной комбинацией для метаболизма. 1 штука.", variants: [{ vol: "1 шт", price: 16000 }] },
+      { name: "CBL-514", type3d: "none", description: "Шприц-ручка.", descriptionLong: "Шприц-ручка CBL-514. Липолитическое действие. 1 штука.", variants: [{ vol: "1 шт", price: 21500 }] },
+      { name: "ARA-290", type3d: "none", description: "Шприц-ручка.", descriptionLong: "Шприц-ручка ARA-290. Восстановление тканей. 1 штука.", variants: [{ vol: "1 шт", price: 14000 }] },
+      { name: "MesoGen", type3d: "none", description: "Шприц-ручка.", descriptionLong: "Шприц-ручка MesoGen. Мезотерапевтический комплекс. 1 штука.", variants: [{ vol: "1 шт", price: 15500 }] },
+      { name: "Somatomedin (IGF-1)", type3d: "none", description: "Шприц-ручка.", descriptionLong: "Шприц-ручка с IGF-1. Анаболическое действие. 1 штука.", variants: [{ vol: "1 шт", price: 20500 }] },
+      { name: "Thymosin Alpha-1", type3d: "none", description: "Шприц-ручка.", descriptionLong: "Шприц-ручка с тимозином альфа-1. Иммунная поддержка. 1 штука.", variants: [{ vol: "1 шт", price: 17000 }] },
+      { name: "SLU-PP-332", type3d: "none", description: "Шприц-ручка.", descriptionLong: "Шприц-ручка SLU-PP-332. Метаболическая поддержка. 1 штука.", variants: [{ vol: "1 шт", price: 16000 }] },
+      { name: "Ipamorelin + CJC-1295", type3d: "none", description: "Шприц-ручка.", descriptionLong: "Шприц-ручка для стимуляции гормона роста. 1 штука.", variants: [{ vol: "1 шт", price: 13900 }] },
+      { name: "Mots-C", type3d: "none", description: "Шприц-ручка.", descriptionLong: "Шприц-ручка Mots-C. Митохондриальный пептид. 1 штука.", variants: [{ vol: "1 шт", price: 11000 }] },
+      { name: "Epobis", type3d: "none", description: "Шприц-ручка.", descriptionLong: "Шприц-ручка Epobis. Пептид для восстановления. 1 штука.", variants: [{ vol: "1 шт", price: 15200 }] },
+      { name: "Relax Time", type3d: "none", description: "Шприц-ручка.", descriptionLong: "Шприц-ручка Relax Time. Расслабление и сон. 1 штука.", variants: [{ vol: "1 шт", price: 11500 }] },
+      { name: "NAD+", type3d: "none", description: "Шприц-ручка.", descriptionLong: "Шприц-ручка NAD+. Энергия и антистарение. 1 штука.", variants: [{ vol: "1 шт", price: 11000 }] },
+      { name: "AxisGen HPG", type3d: "none", description: "Шприц-ручка.", descriptionLong: "Шприц-ручка AxisGen HPG. Поддержка гонадной оси. 1 штука.", variants: [{ vol: "1 шт", price: 15000 }] },
+      { name: "BPC-157 + GHK-Cu", type3d: "none", description: "Шприц-ручка.", descriptionLong: "Шприц-ручка с BPC-157 и GHK-Cu. Восстановление и кожа. 1 штука.", variants: [{ vol: "1 шт", price: 11000 }] },
+      { name: "N-Acetyl Epitalon Amidate", type3d: "none", description: "Шприц-ручка.", descriptionLong: "Шприц-ручка с N-ацетил эпиталоном. Долголетие. 1 штука.", variants: [{ vol: "1 шт", price: 8500 }] },
+      { name: "P-21", type3d: "none", description: "Шприц-ручка.", descriptionLong: "Шприц-ручка P-21. Нейропротекция. 1 штука.", variants: [{ vol: "1 шт", price: 13500 }] },
+      { name: "SS-31", type3d: "none", description: "Шприц-ручка.", descriptionLong: "Шприц-ручка SS-31. Митохондриальная поддержка. 1 штука.", variants: [{ vol: "1 шт", price: 9500 }] },
+      { name: "РТ-141", type3d: "none", description: "Шприц-ручка.", descriptionLong: "Шприц-ручка PT-141. Либидо и сексуальная активность. 1 штука.", variants: [{ vol: "1 шт", price: 10000 }] },
+      { name: "PEG-MGF", type3d: "none", description: "Шприц-ручка.", descriptionLong: "Шприц-ручка PEG-MGF. Мышечный рост. 1 штука.", variants: [{ vol: "1 шт", price: 10000 }] },
+      { name: "AOD-9604", type3d: "none", description: "Шприц-ручка.", descriptionLong: "Шприц-ручка AOD-9604. Жиросжигание. 1 штука.", variants: [{ vol: "1 шт", price: 17000 }] },
+      { name: "RetaGen Ultra", type3d: "none", description: "Шприц-ручка.", descriptionLong: "Шприц-ручка RetaGen Ultra. Усиленная формула ретатрутида. 1 штука.", variants: [{ vol: "1 шт", price: 21500 }] },
+      { name: "TirzeGen", type3d: "none", description: "Шприц-ручка.", descriptionLong: "Шприц-ручка TirzeGen. Тирзепатид. 1 штука.", variants: [{ vol: "1 шт", price: 13500 }] },
+      { name: "5-amino-1MQ", type3d: "none", description: "Шприц-ручка.", descriptionLong: "Шприц-ручка 5-amino-1MQ. Метаболическая поддержка. 1 штука.", variants: [{ vol: "1 шт", price: 9000 }] },
+      { name: "AICAR", type3d: "none", description: "Шприц-ручка.", descriptionLong: "Шприц-ручка AICAR. Выносливость и жиросжигание. 1 штука.", variants: [{ vol: "1 шт", price: 11000 }] },
+      { name: "BPC-157 + TB-500", type3d: "none", description: "Шприц-ручка.", descriptionLong: "Шприц-ручка с BPC-157 и TB-500. Восстановление тканей. 1 штука.", variants: [{ vol: "1 шт", price: 9500 }] },
+      { name: "Cagrilintide", type3d: "none", description: "Шприц-ручка.", descriptionLong: "Шприц-ручка Cagrilintide. Контроль аппетита. 1 штука.", variants: [{ vol: "1 шт", price: 10500 }] },
+      { name: "BPC-157 + KPV", type3d: "none", description: "Шприц-ручка.", descriptionLong: "Шприц-ручка с BPC-157 и KPV. Восстановление и противовоспалительное действие. 1 штука.", variants: [{ vol: "1 шт", price: 11900 }] },
+      { name: "S-TWO", type3d: "none", description: "Шприц-ручка.", descriptionLong: "Шприц-ручка S-TWO. Исследовательский комплекс. 1 штука.", variants: [{ vol: "1 шт", price: 9000 }] },
+      { name: "TirzGen Ultra", type3d: "none", description: "Шприц-ручка.", descriptionLong: "Шприц-ручка TirzGen Ultra. Усиленный тирзепатид. 1 штука.", variants: [{ vol: "1 шт", price: 17000 }] },
+      { name: "SemaGen", type3d: "none", description: "Шприц-ручка.", descriptionLong: "Шприц-ручка SemaGen. Семаглутид. 1 штука.", variants: [{ vol: "1 шт", price: 7500 }] },
+      { name: "LL-37", type3d: "none", description: "Шприц-ручка.", descriptionLong: "Шприц-ручка LL-37. Антимикробный пептид. 1 штука.", variants: [{ vol: "1 шт", price: 10000 }] },
+      { name: "Melanotan 2", type3d: "none", description: "Шприц-ручка.", descriptionLong: "Шприц-ручка Melanotan 2. Пигментация и либидо. 1 штука.", variants: [{ vol: "1 шт", price: 7500 }] },
+      { name: "AHK-Cu", type3d: "none", description: "Шприц-ручка.", descriptionLong: "Шприц-ручка AHK-Cu. Волосы и кожа. 1 штука.", variants: [{ vol: "1 шт", price: 7000 }] },
+      { name: "Glow", type3d: "none", description: "Шприц-ручка.", descriptionLong: "Шприц-ручка Glow. Кожа и восстановление. 1 штука.", variants: [{ vol: "1 шт", price: 11500 }] },
+      { name: "BPC-157", type3d: "none", description: "Шприц-ручка.", descriptionLong: "Шприц-ручка BPC-157. Восстановление тканей. 1 штука.", variants: [{ vol: "1 шт", price: 9500 }] },
+      { name: "TB-500", type3d: "none", description: "Шприц-ручка.", descriptionLong: "Шприц-ручка TB-500. Восстановление и подвижность. 1 штука.", variants: [{ vol: "1 шт", price: 9500 }] },
+      { name: "DIHEXA", type3d: "none", description: "Шприц-ручка.", descriptionLong: "Шприц-ручка DIHEXA. Нейропротекция. 1 штука.", variants: [{ vol: "1 шт", price: 10500 }] },
+      { name: "Adipotide", type3d: "none", description: "Шприц-ручка.", descriptionLong: "Шприц-ручка Adipotide. Жиросжигание. 1 штука.", variants: [{ vol: "1 шт", price: 10500 }] },
+      { name: "GHK-Cu", type3d: "none", description: "Шприц-ручка.", descriptionLong: "Шприц-ручка GHK-Cu. Кожа и волосы. 1 штука.", variants: [{ vol: "1 шт", price: 7300 }] },
+      { name: "SNAP-8", type3d: "none", description: "Шприц-ручка.", descriptionLong: "Шприц-ручка SNAP-8. Морщины. 1 штука.", variants: [{ vol: "1 шт", price: 7500 }] },
+      { name: "Epitalon", type3d: "none", description: "Шприц-ручка.", descriptionLong: "Шприц-ручка Epitalon. Долголетие. 1 штука.", variants: [{ vol: "1 шт", price: 6000 }] },
+      { name: "Kisspeptin-10", type3d: "none", description: "Шприц-ручка.", descriptionLong: "Шприц-ручка Kisspeptin-10. Репродуктивная ось. 1 штука.", variants: [{ vol: "1 шт", price: 7500 }] },
+      { name: "LIVAGEN", type3d: "none", description: "Шприц-ручка.", descriptionLong: "Шприц-ручка LIVAGEN. Поддержка печени. 1 штука.", variants: [{ vol: "1 шт", price: 7000 }] },
+      { name: "CarniGen", type3d: "none", description: "Шприц-ручка.", descriptionLong: "Шприц-ручка CarniGen. Карнитин. 1 штука.", variants: [{ vol: "1 шт", price: 5900 }] },
+      { name: "Многоразовая шприц-ручка", type3d: "none", description: "Многоразовая ручка.", descriptionLong: "Многоразовая шприц-ручка. Многоразовая.", variants: [{ vol: "1 шт", price: 5000 }] }
     ]
   },
   {
     name: "СРЕДСТВА ДЛЯ КОЖИ И ВОЛОС",
     products: [
-      { name: "Адапален", type3d: "none", description: "Ретиноид.", variants: [{ vol: "0.1%", price: 1200 }, { vol: "0.3%", price: 1100 }, { vol: "1%", price: 1200 }] },
-      { name: "Тазаротен", type3d: "none", description: "Ретиноид.", variants: [{ vol: "0.1%", price: 1100 }] },
-      { name: "Третиноин", type3d: "none", description: "Ретиноид.", variants: [{ vol: "0.025%", price: 600 }, { vol: "0.04%", price: 680 }, { vol: "0.1%", price: 680 }] },
-      { name: "Ацикловир крем", type3d: "none", description: "Крем.", variants: [{ vol: "5%", price: 680 }] },
-      { name: "Изотретиноин", type3d: "none", description: "Ретиноид.", variants: [{ vol: "5мг", price: 1500 }, { vol: "10мг", price: 1800 }, { vol: "20мг", price: 2100 }, { vol: "30мг", price: 2400 }, { vol: "40мг", price: 2700 }] },
-      { name: "Топикальный Миноксидил", type3d: "none", description: "Раствор.", variants: [{ vol: "5%/60мл", price: 1200 }, { vol: "10%/60мл", price: 1700 }] },
-      { name: "Топикальный Миноксидил + Finasteride", type3d: "none", description: "Раствор.", variants: [{ vol: "5%/60мл", price: 1500 }] },
-      { name: "Оральный миноксидил", type3d: "none", description: "Таблетки.", variants: [{ vol: "2.5мг/100штук", price: 1500 }, { vol: "5мг/100штук", price: 1800 }, { vol: "10мг/100штук", price: 2000 }] },
-      { name: "Дутастерид", type3d: "none", description: "Таблетки.", variants: [{ vol: "0.5мг/100штук", price: 1700 }] },
-      { name: "Финастерид", type3d: "none", description: "Таблетки.", variants: [{ vol: "1мг/100штук", price: 1600 }, { vol: "5мг/100штук", price: 2000 }] }
+      { name: "Адапален", type3d: "none", description: "Ретиноид.", descriptionLong: "Ретиноид нового поколения. Работает с акне и текстурой, мягче третиноина. 0,1%, 0,3% и 1%.", variants: [{ vol: "0.1%", price: 1200 }, { vol: "0.3%", price: 1100 }, { vol: "1%", price: 1200 }] },
+      { name: "Тазаротен", type3d: "none", description: "Ретиноид.", descriptionLong: "Мощный ретиноид для текстуры, пигментации и акне. 0,1%.", variants: [{ vol: "0.1%", price: 1100 }] },
+      { name: "Третиноин", type3d: "none", description: "Ретиноид.", descriptionLong: "Золотой стандарт среди ретиноидов. Обновление кожи, коллаген, пигментация. 0,025%, 0,04% и 0,1%.", variants: [{ vol: "0.025%", price: 600 }, { vol: "0.04%", price: 680 }, { vol: "0.1%", price: 680 }] },
+      { name: "Ацикловир крем", type3d: "none", description: "Крем.", descriptionLong: "Противовирусный крем. Герпес и вирусные поражения кожи. 5%.", variants: [{ vol: "5%", price: 680 }] },
+      { name: "Изотретиноин", type3d: "none", description: "Ретиноид.", descriptionLong: "Системный ретиноид для тяжёлого акне. Дозировки 5, 10, 20, 30 и 40 мг.", variants: [{ vol: "5мг", price: 1500 }, { vol: "10мг", price: 1800 }, { vol: "20мг", price: 2100 }, { vol: "30мг", price: 2400 }, { vol: "40мг", price: 2700 }] },
+      { name: "Топикальный Миноксидил", type3d: "none", description: "Раствор.", descriptionLong: "Раствор для роста волос. 5% и 10%, 60 мл.", variants: [{ vol: "5%/60мл", price: 1200 }, { vol: "10%/60мл", price: 1700 }] },
+      { name: "Топикальный Миноксидил + Finasteride", type3d: "none", description: "Раствор.", descriptionLong: "Комбинированный раствор для волос. Миноксидил 5% + финастерид.", variants: [{ vol: "5%/60мл", price: 1500 }] },
+      { name: "Оральный миноксидил", type3d: "none", description: "Таблетки.", descriptionLong: "Таблетированный миноксидил для роста волос. 2,5, 5 и 10 мг.", variants: [{ vol: "2.5мг/100штук", price: 1500 }, { vol: "5мг/100штук", price: 1800 }, { vol: "10мг/100штук", price: 2000 }] },
+      { name: "Дутастерид", type3d: "none", description: "Таблетки.", descriptionLong: "Блокатор 5α-редуктазы. Подавление ДГТ, защита волос. 0,5 мг.", variants: [{ vol: "0.5мг/100штук", price: 1700 }] },
+      { name: "Финастерид", type3d: "none", description: "Таблетки.", descriptionLong: "Блокатор 5α-редуктазы. Классика для остановки выпадения. 1 и 5 мг.", variants: [{ vol: "1мг/100штук", price: 1600 }, { vol: "5мг/100штук", price: 2000 }] }
     ]
   },
   {
     name: "ДИУРЕТИКИ И САРТАНЫ",
     products: [
-      { name: "ТЕЛМИСАРТАН", type3d: "none", description: "Сартан.", variants: [{ vol: "80мг/150штук", price: 2000 }] },
-      { name: "ДИОСМИН", type3d: "none", description: "Диуретик.", variants: [{ vol: "300мг/100штук", price: 2500 }] },
-      { name: "ТОРАСЕМИД", type3d: "none", description: "Диуретик.", variants: [{ vol: "20мг/150штук", price: 3000 }] },
-      { name: "СИМВАСТАТИН", type3d: "none", description: "Статин.", variants: [{ vol: "10мг/100штук", price: 1400 }] },
-      { name: "ФУРОСЕМИД", type3d: "none", description: "Диуретик.", variants: [{ vol: "40мг/100штук", price: 1400 }] },
-      { name: "ОЛМЕСАРТАН", type3d: "none", description: "Сартан.", variants: [{ vol: "40мг/100штук", price: 3300 }] }
+      { name: "ТЕЛМИСАРТАН", type3d: "none", description: "Сартан.", descriptionLong: "Сартан для контроля артериального давления. 80 мг, 150 штук.", variants: [{ vol: "80мг/150штук", price: 2000 }] },
+      { name: "ДИОСМИН", type3d: "none", description: "Диуретик.", descriptionLong: "Венотоник и диуретик. Снижает отёчность, укрепляет сосуды. 300 мг.", variants: [{ vol: "300мг/100штук", price: 2500 }] },
+      { name: "ТОРАСЕМИД", type3d: "none", description: "Диуретик.", descriptionLong: "Петлевой диуретик. Мощное выведение жидкости. 20 мг.", variants: [{ vol: "20мг/150штук", price: 3000 }] },
+      { name: "СИМВАСТАТИН", type3d: "none", description: "Статин.", descriptionLong: "Статин для контроля холестерина. 10 мг.", variants: [{ vol: "10мг/100штук", price: 1400 }] },
+      { name: "ФУРОСЕМИД", type3d: "none", description: "Диуретик.", descriptionLong: "Быстрый петлевой диуретик. 40 мг.", variants: [{ vol: "40мг/100штук", price: 1400 }] },
+      { name: "ОЛМЕСАРТАН", type3d: "none", description: "Сартан.", descriptionLong: "Сартан для контроля давления. 40 мг.", variants: [{ vol: "40мг/100штук", price: 3300 }] }
     ]
   },
   {
     name: "СПРЕИ",
     products: [
-      { name: "BPC-157 спрей", type3d: "none", description: "Спрей.", variants: [{ vol: "10 мг", price: 3300 }] },
-      { name: "TB-500 спрей", type3d: "none", description: "Спрей.", variants: [{ vol: "10 мг", price: 3600 }] },
-      { name: "Ipamorelin спрей", type3d: "none", description: "Спрей.", variants: [{ vol: "10 мг", price: 4700 }] },
-      { name: "Epithalon спрей", type3d: "none", description: "Спрей.", variants: [{ vol: "10 мг", price: 3500 }] },
-      { name: "MOTS-C спрей", type3d: "none", description: "Спрей.", variants: [{ vol: "10 мг", price: 3600 }] },
-      { name: "GHK-Cu спрей", type3d: "none", description: "Спрей.", variants: [{ vol: "100 мг", price: 5800 }] },
-      { name: "Melanotan 2 спрей", type3d: "none", description: "Спрей.", variants: [{ vol: "20 мг", price: 3400 }] },
-      { name: "PT-141 спрей", type3d: "none", description: "Спрей.", variants: [{ vol: "10 мг", price: 4400 }] },
-      { name: "SS-31 спрей", type3d: "none", description: "Спрей.", variants: [{ vol: "10 мг", price: 4300 }] },
-      { name: "PE 22-28 спрей", type3d: "none", description: "Спрей.", variants: [{ vol: "10 мг", price: 3700 }] },
-      { name: "DSIP спрей", type3d: "none", description: "Спрей.", variants: [{ vol: "10 мг", price: 3600 }] },
-      { name: "MOTS-C + SS-31 спрей", type3d: "none", description: "Спрей.", variants: [{ vol: "10 мг + 10 мг", price: 6400 }] },
-      { name: "Semax спрей", type3d: "none", description: "Спрей.", variants: [{ vol: "20мг", price: 3500 }] },
-      { name: "Selank спрей", type3d: "none", description: "Спрей.", variants: [{ vol: "20мг", price: 3800 }] },
-      { name: "Oxytocin спрей", type3d: "none", description: "Спрей.", variants: [{ vol: "2мг", price: 3400 }] },
-      { name: "Epobis спрей", type3d: "none", description: "Спрей.", variants: [{ vol: "10мг", price: 7300 }] },
-      { name: "VIP спрей", type3d: "none", description: "Спрей.", variants: [{ vol: "10мг", price: 5400 }] },
-      { name: "Kisspeptin-10 спрей", type3d: "none", description: "Спрей.", variants: [{ vol: "10мг", price: 4800 }] },
-      { name: "NAD+ спрей", type3d: "none", description: "Спрей.", variants: [{ vol: "2000мг", price: 4300 }] },
-      { name: "Epithalon+Dsip+Ipamorelin спрей", type3d: "none", description: "Спрей.", variants: [{ vol: "10мг/10мг/5мг", price: 5900 }] },
-      { name: "ADAMAX спрей", type3d: "none", description: "Спрей.", variants: [{ vol: "10мг", price: 5300 }] },
-      { name: "DNSP-11 спрей", type3d: "none", description: "Спрей.", variants: [{ vol: "10мг", price: 6900 }] },
-      { name: "KPV спрей", type3d: "none", description: "Спрей.", variants: [{ vol: "10мг", price: 4800 }] }
+      { name: "BPC-157 спрей", type3d: "none", description: "Спрей.", descriptionLong: "Спрей BPC-157. Восстановление тканей. 10 мг.", variants: [{ vol: "10 мг", price: 3300 }] },
+      { name: "TB-500 спрей", type3d: "none", description: "Спрей.", descriptionLong: "Спрей TB-500. Восстановление. 10 мг.", variants: [{ vol: "10 мг", price: 3600 }] },
+      { name: "Ipamorelin спрей", type3d: "none", description: "Спрей.", descriptionLong: "Спрей Ipamorelin. Гормон роста. 10 мг.", variants: [{ vol: "10 мг", price: 4700 }] },
+      { name: "Epithalon спрей", type3d: "none", description: "Спрей.", descriptionLong: "Спрей Epithalon. Долголетие. 10 мг.", variants: [{ vol: "10 мг", price: 3500 }] },
+      { name: "MOTS-C спрей", type3d: "none", description: "Спрей.", descriptionLong: "Спрей MOTS-C. Митохондрии. 10 мг.", variants: [{ vol: "10 мг", price: 3600 }] },
+      { name: "GHK-Cu спрей", type3d: "none", description: "Спрей.", descriptionLong: "Спрей GHK-Cu. Кожа и волосы. 100 мг.", variants: [{ vol: "100 мг", price: 5800 }] },
+      { name: "Melanotan 2 спрей", type3d: "none", description: "Спрей.", descriptionLong: "Спрей Melanotan 2. Пигментация. 20 мг.", variants: [{ vol: "20 мг", price: 3400 }] },
+      { name: "PT-141 спрей", type3d: "none", description: "Спрей.", descriptionLong: "Спрей PT-141. Либидо. 10 мг.", variants: [{ vol: "10 мг", price: 4400 }] },
+      { name: "SS-31 спрей", type3d: "none", description: "Спрей.", descriptionLong: "Спрей SS-31. Митохондрии. 10 мг.", variants: [{ vol: "10 мг", price: 4300 }] },
+      { name: "PE 22-28 спрей", type3d: "none", description: "Спрей.", descriptionLong: "Спрей PE 22-28. Исследовательский пептид. 10 мг.", variants: [{ vol: "10 мг", price: 3700 }] },
+      { name: "DSIP спрей", type3d: "none", description: "Спрей.", descriptionLong: "Спрей DSIP. Сон. 10 мг.", variants: [{ vol: "10 мг", price: 3600 }] },
+      { name: "MOTS-C + SS-31 спрей", type3d: "none", description: "Спрей.", descriptionLong: "Спрей MOTS-C + SS-31. 10 мг + 10 мг.", variants: [{ vol: "10 мг + 10 мг", price: 6400 }] },
+      { name: "Semax спрей", type3d: "none", description: "Спрей.", descriptionLong: "Спрей Semax. Ноотроп. 20 мг.", variants: [{ vol: "20мг", price: 3500 }] },
+      { name: "Selank спрей", type3d: "none", description: "Спрей.", descriptionLong: "Спрей Selank. Тревожность. 20 мг.", variants: [{ vol: "20мг", price: 3800 }] },
+      { name: "Oxytocin спрей", type3d: "none", description: "Спрей.", descriptionLong: "Спрей Oxytocin. 2 мг.", variants: [{ vol: "2мг", price: 3400 }] },
+      { name: "Epobis спрей", type3d: "none", description: "Спрей.", descriptionLong: "Спрей Epobis. 10 мг.", variants: [{ vol: "10мг", price: 7300 }] },
+      { name: "VIP спрей", type3d: "none", description: "Спрей.", descriptionLong: "Спрей VIP. 10 мг.", variants: [{ vol: "10мг", price: 5400 }] },
+      { name: "Kisspeptin-10 спрей", type3d: "none", description: "Спрей.", descriptionLong: "Спрей Kisspeptin-10. 10 мг.", variants: [{ vol: "10мг", price: 4800 }] },
+      { name: "NAD+ спрей", type3d: "none", description: "Спрей.", descriptionLong: "Спрей NAD+. 2000 мг.", variants: [{ vol: "2000мг", price: 4300 }] },
+      { name: "Epithalon+Dsip+Ipamorelin спрей", type3d: "none", description: "Спрей.", descriptionLong: "Комбинированный спрей. 10 мг / 10 мг / 5 мг.", variants: [{ vol: "10мг/10мг/5мг", price: 5900 }] },
+      { name: "ADAMAX спрей", type3d: "none", description: "Спрей.", descriptionLong: "Спрей ADAMAX. 10 мг.", variants: [{ vol: "10мг", price: 5300 }] },
+      { name: "DNSP-11 спрей", type3d: "none", description: "Спрей.", descriptionLong: "Спрей DNSP-11. 10 мг.", variants: [{ vol: "10мг", price: 6900 }] },
+      { name: "KPV спрей", type3d: "none", description: "Спрей.", descriptionLong: "Спрей KPV. 10 мг.", variants: [{ vol: "10мг", price: 4800 }] }
     ]
   }
 ];
@@ -820,11 +976,14 @@ let selectedDelivery = null;
 let currentProduct = null;
 let currentVolume = 0;
 
+function enterSite(){
+  document.getElementById('intro').classList.add('hidden');
+  window.scrollTo({top:0, behavior:'instant'});
+}
 
-/* Поиск: рус / eng / частичное совпадение */
 const PRODUCT_ALIASES = {
-  'Aqualyx Full Kit': ['Aqualyx', 'Акваликс'],
-  'LipoVela': ['Lipovela', 'Липовела'],
+  'Aqualyx Full Kit': ['Aqualyx', 'Акваликс', 'Аква'],
+  'LipoVela': ['Lipovela', 'Липовела', 'Липо'],
   'Эрдафитиниб в капсулах': ['Erdafitinib', 'Эрдафитиниб', 'Эрда', 'Erda', 'Эрдафитиниб капсулы'],
   'Эрдафитиниб порошок': ['Erdafitinib', 'Эрдафитиниб', 'Эрда', 'Erda', 'Эрдафитиниб порошок', 'powder'],
   'Абалопаратид': ['Abaloparatide', 'Абалопаратид', 'Абало'],
@@ -834,11 +993,166 @@ const PRODUCT_ALIASES = {
   'Анастрозол': ['Anastrozole', 'Анастрозол', 'Аримидекс'],
   'Экземестан': ['Exemestane', 'Экземестан', 'Аромазин'],
   'Летрозол': ['Letrozole', 'Летрозол', 'Femara', 'Fempro'],
+  'Тестостероновый гель': ['Testosterone Gel', 'Тестостерон гель', 'Тестостерон'],
+  'Clenbuterol': ['Кленбутерол', 'Clen'],
+  'Кломифен (Кломид)': ['Clomiphene', 'Clomid', 'Кломид', 'Кломифен'],
+  'Fluoxymesterone (Халотестин)': ['Fluoxymesterone', 'Halotestin', 'Халотестин', 'Флюоксиместерон'],
+  'Dianabol': ['Дианабол', 'Метандиенон', 'Methandienone'],
+  'Masterolone (Proviron)': ['Masterolone', 'Proviron', 'Провирон', 'Мастеролон'],
+  'Methenolone Acetate (Primo)': ['Methenolone', 'Primobolan', 'Primo', 'Примоболан', 'Метенолон'],
+  'Superdrol': ['Супердрол', 'Superdrol', 'Метмастерон', 'Methasterone'],
+  'Т3': ['T3', 'Triiodothyronine', 'Трийодтиронин'],
+  'Т4': ['T4', 'Thyroxine', 'Тироксин'],
+  'Anavar (Оксандролон)': ['Anavar', 'Oxandrolone', 'Оксандролон', 'Анавар'],
+  'Anadrol (Oxymetholone)': ['Anadrol', 'Oxymetholone', 'Оксиметолон', 'Анадрол'],
+  'Winstrol (Stanozolol)': ['Winstrol', 'Stanozolol', 'Станозолол', 'Винстрол'],
+  'Turinabol': ['Туринабол', 'Chlorodehydromethyltestosterone', 'Туринабол'],
+  'DHB (1-Test)': ['DHB', '1-Test', 'Дигидроболден'],
+  'Salbutamol': ['Сальбутамол', 'Salbutamol'],
+  'Methylstenbolone': ['Метилстенболон', 'Methylstenbolone'],
+  'Tesofensine': ['Тезофенсин', 'Tesofensine'],
+  'Ligandrol (LGD-4033)': ['Ligandrol', 'LGD-4033', 'Лигандрол'],
+  'MK-677 (Ibutamoren)': ['MK-677', 'Ibutamoren', 'Ибутаморен', 'МК-677'],
+  'SR9009': ['SR9009', 'Stenabolic', 'СР9009'],
+  'RAD140': ['RAD140', 'Testolone', 'Рад140'],
+  'Ostarine (MK-2866)': ['Ostarine', 'MK-2866', 'Остарин'],
+  'Andarine S4': ['Andarine', 'S4', 'Андарин'],
+  'Cardarine (GW-501516)': ['Cardarine', 'GW-501516', 'Кардарин'],
+  'YK11': ['YK11', 'YK-11', 'ИК11'],
+  '17a-Methyl-1-testosterone (M1T)': ['M1T', 'Methyl-1-testosterone', 'М1Т'],
+  'Prednisone': ['Преднизон', 'Prednisone'],
+  'DNP капсулы': ['DNP', 'Динитрофенол'],
+  'BPC-157 капсулы': ['BPC-157', 'БПЦ-157', 'BPC'],
+  'Semaglutide капсулы': ['Semaglutide', 'Семаглутид'],
+  'Tirzepatide капсулы': ['Tirzepatide', 'Тирзепатид'],
+  '5-amino-1mq капсулы': ['5-amino-1mq', '5-амино-1мк'],
+  'Enclomiphene (Андроксал)': ['Enclomiphene', 'Андроксал', 'Энкломифен'],
+  'SLU-PP-332': ['SLU-PP-332', 'SLU'],
+  'KPV': ['KPV', 'КПВ'],
+  'BPC-157 + TB500': ['BPC-157', 'TB500', 'БПЦ-157'],
+  'Methylene Blue': ['Methylene Blue', 'Метиленовый синий'],
+  'BAM15 капсулы': ['BAM15', 'БАМ15'],
+  'TB500 капсулы': ['TB500', 'TB-500', 'ТБ500'],
+  'Dapoxetine': ['Dapoxetine', 'Дапоксетин'],
+  'Semaglutide': ['Semaglutide', 'Семаглутид'],
+  'Tirzepatide': ['Tirzepatide', 'Тирзепатид'],
+  'Retatrutide': ['Retatrutide', 'Ретатрутид'],
+  'Cagrilintide': ['Cagrilintide', 'Кагрилинтид'],
+  'Mazdutide': ['Mazdutide', 'Маздутид'],
+  'Survodutide': ['Survodutide', 'Сурводутид'],
+  'Liraglutide': ['Liraglutide', 'Лираглутид'],
+  'GLP-1': ['GLP-1', 'ГЛП-1'],
+  'BPC-157': ['BPC-157', 'БПЦ-157', 'BPC'],
+  'TB500': ['TB500', 'TB-500', 'ТБ500'],
+  'TB500 FRAG': ['TB500 FRAG', 'TB-500 FRAG'],
+  'GHK-CU': ['GHK-CU', 'GHK-Cu', 'ГХК'],
+  'GHK basik': ['GHK basik', 'GHK'],
+  'AHK-CU': ['AHK-CU', 'AHK'],
+  'Glow': ['Glow', 'Глоу'],
+  'Klow': ['Klow', 'Клоу'],
+  'CJC-1295 (NO DAC)': ['CJC-1295', 'CJC', 'ЦЖЦ'],
+  'CJC-1295 (DAC)': ['CJC-1295 DAC', 'CJC DAC'],
+  'GHRP-2': ['GHRP-2', 'ГХРП-2'],
+  'GHRP-6': ['GHRP-6', 'ГХРП-6'],
+  'Ipamorelin': ['Ipamorelin', 'Ипаморелин'],
+  'Hexarelin': ['Hexarelin', 'Гексарелин'],
+  'Sermorelin': ['Sermorelin', 'Серморелин'],
+  'Tesamorelin': ['Tesamorelin', 'Тесаморелин'],
+  'MGF': ['MGF', 'МГФ'],
+  'PEG MGF': ['PEG MGF', 'ПЭГ МГФ'],
+  'HGH FRAGMENT': ['HGH FRAGMENT', 'HGH', 'Фрагмент ГР'],
+  'ACE-031': ['ACE-031', 'ACE'],
+  'AICAR': ['AICAR', 'АЙКАР'],
+  'Adipotide': ['Adipotide', 'Адипотид'],
+  'Semax': ['Semax', 'Семакс'],
+  'Selank': ['Selank', 'Селанк'],
+  'Oxytocin': ['Oxytocin', 'Окситоцин'],
+  'Epithalon': ['Epithalon', 'Эпиталон'],
+  'DSIP': ['DSIP', 'ДСИП'],
+  'MT-2': ['MT-2', 'Melanotan 2', 'Меланотан'],
+  'PT-141': ['PT-141', 'Бремеланотид'],
+  'Gonadorelin': ['Gonadorelin', 'Гонадорелин'],
+  'HCG': ['HCG', 'ХГЧ'],
+  'HMG': ['HMG', 'ХМГ'],
+  'EPO': ['EPO', 'ЭПО'],
+  'IGF-1LR3': ['IGF-1LR3', 'IGF'],
+  'IGF-DES': ['IGF-DES', 'IGF DES'],
+  'MOTS-c': ['MOTS-c', 'МОТС-с'],
+  'NAD+': ['NAD+', 'НАД+'],
+  '5-amino-1mq': ['5-amino-1mq', '5-амино-1мк'],
+  'ARA-290': ['ARA-290', 'АРА-290'],
+  'Snap-8': ['Snap-8', 'Снэп-8'],
+  'Cerebrolysin': ['Cerebrolysin', 'Церебролизин'],
+  'Adamax': ['Adamax', 'Адамакс'],
+  'Pinealon': ['Pinealon', 'Пинеалон'],
+  'PHC-27': ['PHC-27', 'ПХЦ-27'],
+  'Testagen': ['Testagen', 'Тестаген'],
+  'Humanin': ['Humanin', 'Хуманин'],
+  'Triptorelin': ['Triptorelin', 'Трипторелин'],
+  'Bronchogen / Cardiogen': ['Bronchogen', 'Cardiogen', 'Бронхоген', 'Кардиоген'],
+  'Matrixyl': ['Matrixyl', 'Матриксил'],
+  'SS-31': ['SS-31', 'СС-31'],
+  'KissPeptin-10': ['KissPeptin-10', 'Kisspeptin', 'Кисспептин'],
+  'Thymalin': ['Thymalin', 'Тималин'],
+  'Thymosin Alpha-1': ['Thymosin Alpha-1', 'Тимозин'],
+  'FOXO4': ['FOXO4', 'ФОКСО4'],
+  'Melatonin': ['Melatonin', 'Мелатонин'],
+  'Glutathione': ['Glutathione', 'Глутатион'],
+  'Бактерицидная вода': ['Bacteriostatic Water', 'Бактерицидная вода', 'Вода'],
+  'Шприцы 100 штук': ['Шприцы', 'Syringes', 'Инсулиновые шприцы'],
+  'Reta Gen / Ретатрутид': ['Reta Gen', 'Ретатрутид', 'Retatrutide'],
+  'SS-31 + Mots-C': ['SS-31', 'Mots-C'],
+  'EloraGen': ['EloraGen', 'Элораген'],
+  'OsteoGen': ['OsteoGen', 'Остеоген'],
+  'PNC-27': ['PNC-27', 'ПНЦ-27'],
+  'Ipamorelin + CJC-1295': ['Ipamorelin', 'CJC-1295', 'Ипаморелин'],
+  '5-Amino-1MQ + Mots-C + SS-31': ['5-Amino-1MQ', 'Mots-C', 'SS-31'],
+  'CBL-514': ['CBL-514', 'ЦБЛ-514'],
+  'MesoGen': ['MesoGen', 'Мезоген'],
+  'Somatomedin (IGF-1)': ['Somatomedin', 'IGF-1', 'Соматомедин'],
+  'Thymosin Alpha-1': ['Thymosin Alpha-1', 'Тимозин'],
+  'SLU-PP-332': ['SLU-PP-332', 'SLU'],
+  'Mots-C': ['Mots-C', 'МОТС-с'],
+  'Epobis': ['Epobis', 'Эпобис'],
+  'Relax Time': ['Relax Time', 'Релакс Тайм'],
+  'AxisGen HPG': ['AxisGen HPG', 'Аксисген'],
+  'BPC-157 + GHK-Cu': ['BPC-157', 'GHK-Cu'],
+  'N-Acetyl Epitalon Amidate': ['Epitalon', 'Эпиталон'],
+  'P-21': ['P-21', 'П-21'],
+  'PT-141': ['PT-141', 'PT141'],
+  'PEG-MGF': ['PEG-MGF', 'PEG MGF'],
+  'AOD-9604': ['AOD-9604', 'AOD'],
+  'RetaGen Ultra': ['RetaGen', 'Ретаген'],
+  'TirzeGen': ['TirzeGen', 'Тирзеген'],
+  '5-amino-1MQ': ['5-amino-1MQ', '5-амино-1МК'],
+  'BPC-157 + TB-500': ['BPC-157', 'TB-500'],
+  'Cagrilintide': ['Cagrilintide', 'Кагрилинтид'],
+  'BPC-157 + KPV': ['BPC-157', 'KPV'],
+  'S-TWO': ['S-TWO', 'С-ТУ'],
+  'TirzGen Ultra': ['TirzGen', 'Тирзген'],
+  'SemaGen': ['SemaGen', 'Семаген'],
+  'LL-37': ['LL-37', 'ЛЛ-37'],
+  'Melanotan 2': ['Melanotan 2', 'Меланотан'],
+  'AHK-Cu': ['AHK-Cu', 'АНК-Cu'],
+  'Glow': ['Glow', 'Глоу'],
+  'BPC-157': ['BPC-157', 'БПЦ-157'],
+  'TB-500': ['TB-500', 'ТБ-500'],
+  'DIHEXA': ['DIHEXA', 'ДИГЕКСА'],
+  'Adipotide': ['Adipotide', 'Адипотид'],
+  'GHK-Cu': ['GHK-Cu', 'ГХК'],
+  'SNAP-8': ['SNAP-8', 'Снэп-8'],
+  'Epitalon': ['Epitalon', 'Эпиталон'],
+  'Kisspeptin-10': ['Kisspeptin-10', 'Кисспептин'],
+  'LIVAGEN': ['LIVAGEN', 'ЛИВАГЕН'],
+  'CarniGen': ['CarniGen', 'Карниген'],
+  'Многоразовая шприц-ручка': ['Шприц-ручка', 'Pen', 'Ручка'],
   'Адапален': ['Adapalene', 'Адапален'],
   'Тазаротен': ['Tazarotene', 'Тазаротен'],
   'Третиноин': ['Tretinoin', 'Третиноин'],
-  'Изотретиноин': ['Isotretinoin', 'Изотретиноин', 'Акнекутан'],
+  'Ацикловир крем': ['Acyclovir', 'Ацикловир'],
+  'Изотретиноин': ['Isotretinoin', 'Изотретиноин'],
   'Топикальный Миноксидил': ['Minoxidil', 'Миноксидил'],
+  'Топикальный Миноксидил + Finasteride': ['Minoxidil', 'Finasteride', 'Миноксидил'],
   'Оральный миноксидил': ['Minoxidil', 'Миноксидил'],
   'Дутастерид': ['Dutasteride', 'Дутастерид'],
   'Финастерид': ['Finasteride', 'Финастерид'],
@@ -847,7 +1161,30 @@ const PRODUCT_ALIASES = {
   'ТОРАСЕМИД': ['Torasemide', 'Торасемид'],
   'СИМВАСТАТИН': ['Simvastatin', 'Симвастатин'],
   'ФУРОСЕМИД': ['Furosemide', 'Фуросемид'],
-  'ОЛМЕСАРТАН': ['Olmesartan', 'Олмесартан']
+  'ОЛМЕСАРТАН': ['Olmesartan', 'Олмесартан'],
+  'BPC-157 спрей': ['BPC-157', 'БПЦ-157'],
+  'TB-500 спрей': ['TB-500', 'ТБ-500'],
+  'Ipamorelin спрей': ['Ipamorelin', 'Ипаморелин'],
+  'Epithalon спрей': ['Epithalon', 'Эпиталон'],
+  'MOTS-C спрей': ['MOTS-C', 'МОТС-С'],
+  'GHK-Cu спрей': ['GHK-Cu', 'ГХК'],
+  'Melanotan 2 спрей': ['Melanotan 2', 'Меланотан'],
+  'PT-141 спрей': ['PT-141', 'PT141'],
+  'SS-31 спрей': ['SS-31', 'СС-31'],
+  'PE 22-28 спрей': ['PE 22-28', 'PE22-28'],
+  'DSIP спрей': ['DSIP', 'ДСИП'],
+  'MOTS-C + SS-31 спрей': ['MOTS-C', 'SS-31'],
+  'Semax спрей': ['Semax', 'Семакс'],
+  'Selank спрей': ['Selank', 'Селанк'],
+  'Oxytocin спрей': ['Oxytocin', 'Окситоцин'],
+  'Epobis спрей': ['Epobis', 'Эпобис'],
+  'VIP спрей': ['VIP', 'ВИП'],
+  'Kisspeptin-10 спрей': ['Kisspeptin-10', 'Кисспептин'],
+  'NAD+ спрей': ['NAD+', 'НАД+'],
+  'Epithalon+Dsip+Ipamorelin спрей': ['Epithalon', 'DSIP', 'Ipamorelin'],
+  'ADAMAX спрей': ['ADAMAX', 'Адамакс'],
+  'DNSP-11 спрей': ['DNSP-11', 'ДНСП-11'],
+  'KPV спрей': ['KPV', 'КПВ']
 };
 
 function buildSearchIndex(){
@@ -893,11 +1230,16 @@ function openSearchHit(catIndex, prodIndex){
   openCategory(catIndex);
   setTimeout(() => {
     const prod = catalog[catIndex].products[prodIndex];
-    const sharedCats = {1:2001, 2:3001, 3:4001, 5:6001, 6:7001};
-    const imgNum = sharedCats[catIndex] !== undefined ? sharedCats[catIndex] : ((catIndex+1)*1000 + (prodIndex+1));
+    const sharedCats = {1:9001, 2:3001, 3:4001, 5:6001, 6:7001};
+    let imgNum;
+    if(prod.name === 'Эрдафитиниб в капсулах'){
+      imgNum = 2010;
+    } else {
+      imgNum = sharedCats[catIndex] !== undefined ? sharedCats[catIndex] : ((catIndex+1)*1000 + (prodIndex+1));
+    }
     const p = Object.assign({}, prod, {
       type3d: 'none',
-      photo: 'img.' + imgNum + '.JPG'
+      photo: prod.photo ? prod.photo : ('img.' + imgNum + '.JPG')
     });
     openProduct(p);
   }, 50);
@@ -955,16 +1297,22 @@ function openCategory(index){
     const card = document.createElement('div');
     card.className = 'product-card';
 
-    const sharedCats = {1:2001, 2:3001, 3:4001, 5:6001, 6:7001};
-    const imgNum = sharedCats[index] !== undefined
-      ? sharedCats[index]
-      : ((index + 1) * 1000 + (idx + 1));
-    const imgFile = 'img.' + imgNum + '.JPG';
+    const sharedCats = {1:9001, 2:3001, 3:4001, 5:6001, 6:7001};
+    let imgNum;
+    if(prod.name === 'Эрдафитиниб в капсулах'){
+      imgNum = 2010;
+    } else {
+      imgNum = sharedCats[index] !== undefined
+        ? sharedCats[index]
+        : ((index + 1) * 1000 + (idx + 1));
+    }
+    const imgFile = prod.photo ? prod.photo : ('img.' + imgNum + '.JPG');
 
     card.classList.add('no-model');
     card.innerHTML = `
       <img class="product-photo" src="${imgFile}" alt="${prod.name}" onerror="this.classList.add('missing');this.removeAttribute('src');this.alt='';this.outerHTML='<div class=\'product-photo missing\'>ФОТО</div>';">
       <span class="product-name">${prod.name}</span>
+      <span class="product-desc">${prod.descriptionLong || prod.description}</span>
       <span class="product-type">${prod.variants[0].vol}</span>
       <span class="product-price">от ${prod.variants[0].price.toLocaleString()} ₽</span>
     `;
@@ -1142,11 +1490,17 @@ function setDelivery(type){
   selectedDelivery = type;
   document.getElementById('delSdek').classList.toggle('active', type === 'sdek');
   document.getElementById('delPost').classList.toggle('active', type === 'post');
+  document.getElementById('delWb').classList.toggle('active', type === 'wb');
+  document.getElementById('delOzon').classList.toggle('active', type === 'ozon');
   const label = document.getElementById('addressLabel');
   if(type === 'sdek'){
     label.textContent = 'АДРЕС СДЭК';
   } else if(type === 'post'){
     label.textContent = 'АДРЕС ПОЧТЫ РОССИИ';
+  } else if(type === 'wb'){
+    label.textContent = 'АДРЕС ВАЙЛДБЕРРИЗ';
+  } else if(type === 'ozon'){
+    label.textContent = 'АДРЕС ОЗОН';
   } else {
     label.textContent = 'АДРЕС';
   }
@@ -1170,7 +1524,10 @@ function submitOrder(){
 
   const total = cart.reduce((s,i)=>s + i.price * i.qty, 0);
   const paymentText = selectedPayment === 'bank' ? 'Перевод' : 'Крипта';
-  const deliveryText = selectedDelivery === 'sdek' ? 'СДЭК' : 'Почта России';
+  let deliveryText = 'СДЭК';
+  if(selectedDelivery === 'post') deliveryText = 'Почта России';
+  if(selectedDelivery === 'wb') deliveryText = 'Вайлдберриз';
+  if(selectedDelivery === 'ozon') deliveryText = 'Озон';
 
   const lines = [];
   lines.push('🛒 НОВЫЙ ЗАКАЗ');
