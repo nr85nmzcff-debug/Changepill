@@ -565,7 +565,6 @@ footer{text-align:center; padding:25px; border-top:1px solid var(--line); color:
   color:#b5bbc0; font-size:11px; line-height:1.6; white-space:pre-wrap;
 }
 .faq-answer.open{display:block;}
-
 </style>
 
 </head>
@@ -715,6 +714,19 @@ footer{text-align:center; padding:25px; border-top:1px solid var(--line); color:
 
 
 <script>
+(function(){
+  var params = new URLSearchParams(window.location.search);
+  var redirectPath = params.get('p');
+  if (redirectPath) {
+    if (redirectPath.startsWith('/') && !redirectPath.startsWith('//') && !redirectPath.includes('://')) {
+      params.delete('p');
+      var newSearch = params.toString();
+      var newUrl = redirectPath + (newSearch ? '?' + newSearch : '');
+      window.history.replaceState(null, '', newUrl);
+    }
+  }
+})();
+
 const catalog = [
   {
     name: "ЭКСКЛЮЗИВ / ЭКСПЕРИМЕНТАЛКИ",
@@ -976,10 +988,106 @@ let selectedDelivery = null;
 let currentProduct = null;
 let currentVolume = 0;
 
+const LS_CART = 'changepill_cart_v1';
+const LS_FORM = 'changepill_form_v1';
+
+function loadState(){
+  try{
+    const c = localStorage.getItem(LS_CART);
+    if(c) cart = JSON.parse(c) || [];
+  }catch(e){ cart = []; }
+  try{
+    const f = JSON.parse(localStorage.getItem(LS_FORM) || '{}');
+    if(f.name) document.getElementById('inputName').value = f.name;
+    if(f.phone) document.getElementById('inputPhone').value = f.phone;
+    if(f.city) document.getElementById('inputCity').value = f.city;
+    if(f.index) document.getElementById('inputIndex').value = f.index;
+    if(f.address) document.getElementById('inputAddress').value = f.address;
+    if(f.payment){
+      selectedPayment = f.payment;
+      document.getElementById('payBank').classList.toggle('active', f.payment === 'bank');
+      document.getElementById('payCrypto').classList.toggle('active', f.payment === 'crypto');
+    }
+    if(f.delivery){
+      selectedDelivery = f.delivery;
+      document.getElementById('delSdek').classList.toggle('active', f.delivery === 'sdek');
+      document.getElementById('delPost').classList.toggle('active', f.delivery === 'post');
+      document.getElementById('delWb').classList.toggle('active', f.delivery === 'wb');
+      document.getElementById('delOzon').classList.toggle('active', f.delivery === 'ozon');
+      const label = document.getElementById('addressLabel');
+      if(f.delivery === 'sdek') label.textContent = 'АДРЕС СДЭК';
+      else if(f.delivery === 'post') label.textContent = 'АДРЕС ПОЧТЫ РОССИИ';
+      else if(f.delivery === 'wb') label.textContent = 'АДРЕС ВАЙЛДБЕРРИЗ';
+      else if(f.delivery === 'ozon') label.textContent = 'АДРЕС ОЗОН';
+    }
+  }catch(e){}
+}
+
+function saveCart(){
+  try{ localStorage.setItem(LS_CART, JSON.stringify(cart)); }catch(e){}
+}
+
+function saveForm(){
+  try{
+    const f = {
+      name: document.getElementById('inputName').value,
+      phone: document.getElementById('inputPhone').value,
+      city: document.getElementById('inputCity').value,
+      index: document.getElementById('inputIndex').value,
+      address: document.getElementById('inputAddress').value,
+      payment: selectedPayment,
+      delivery: selectedDelivery
+    };
+    localStorage.setItem(LS_FORM, JSON.stringify(f));
+  }catch(e){}
+}
+
 function enterSite(){
   document.getElementById('intro').classList.add('hidden');
   window.scrollTo({top:0, behavior:'instant'});
+  if(location.hash && location.hash !== '#/'){
+    // allow hash navigation to restore
+    handleHash();
+  }
 }
+
+function handleHash(){
+  const h = location.hash || '#/';
+  if(h === '#/' || h === '#'){
+    document.getElementById('categoriesSection').classList.remove('hidden');
+    document.getElementById('productsSection').classList.add('hidden');
+    document.getElementById('cartSection').classList.add('hidden');
+    return;
+  }
+  if(h.startsWith('#/cart')){
+    document.getElementById('categoriesSection').classList.add('hidden');
+    document.getElementById('productsSection').classList.add('hidden');
+    document.getElementById('cartSection').classList.remove('hidden');
+    renderCart();
+    return;
+  }
+  if(h.startsWith('#/category/')){
+    const idx = parseInt(h.replace('#/category/',''),10);
+    if(!isNaN(idx) && catalog[idx]) openCategory(idx, false);
+    return;
+  }
+  if(h.startsWith('#/product/')){
+    const parts = h.replace('#/product/','').split('/');
+    const ci = parseInt(parts[0],10);
+    const pi = parseInt(parts[1],10);
+    if(!isNaN(ci) && !isNaN(pi) && catalog[ci] && catalog[ci].products[pi]){
+      const prod = catalog[ci].products[pi];
+      const sharedCats = {1:9001, 2:3001, 3:4001, 5:6001, 6:7001};
+      let imgNum;
+      if(prod.name === 'Эрдафитиниб в капсулах') imgNum = 2010;
+      else imgNum = sharedCats[ci] !== undefined ? sharedCats[ci] : ((ci+1)*1000 + (pi+1));
+      const p = Object.assign({}, prod, { type3d: 'none', photo: prod.photo ? prod.photo : ('img.' + imgNum + '.JPG') });
+      openProduct(p);
+    }
+  }
+}
+
+window.addEventListener('hashchange', handleHash);
 
 const PRODUCT_ALIASES = {
   'Aqualyx Full Kit': ['Aqualyx', 'Акваликс', 'Аква'],
@@ -1232,15 +1340,9 @@ function openSearchHit(catIndex, prodIndex){
     const prod = catalog[catIndex].products[prodIndex];
     const sharedCats = {1:9001, 2:3001, 3:4001, 5:6001, 6:7001};
     let imgNum;
-    if(prod.name === 'Эрдафитиниб в капсулах'){
-      imgNum = 2010;
-    } else {
-      imgNum = sharedCats[catIndex] !== undefined ? sharedCats[catIndex] : ((catIndex+1)*1000 + (prodIndex+1));
-    }
-    const p = Object.assign({}, prod, {
-      type3d: 'none',
-      photo: prod.photo ? prod.photo : ('img.' + imgNum + '.JPG')
-    });
+    if(prod.name === 'Эрдафитиниб в капсулах') imgNum = 2010;
+    else imgNum = sharedCats[catIndex] !== undefined ? sharedCats[catIndex] : ((catIndex+1)*1000 + (prodIndex+1));
+    const p = Object.assign({}, prod, { type3d: 'none', photo: prod.photo ? prod.photo : ('img.' + imgNum + '.JPG') });
     openProduct(p);
   }, 50);
 }
@@ -1265,7 +1367,6 @@ function toggleFaq(i, btn){
   if(ans && !ans.classList.contains('open')) btn.classList.remove('active');
 }
 
-
 function renderCategories(){
   const grid = document.getElementById('categoryGrid');
   grid.innerHTML = '';
@@ -1282,9 +1383,16 @@ function renderCategories(){
   });
 }
 
-document.addEventListener('DOMContentLoaded', renderCategories);
+document.addEventListener('DOMContentLoaded', function(){
+  renderCategories();
+  loadState();
+  updateCartCount();
+  if(location.hash && location.hash !== '#/' && location.hash !== '#'){
+    handleHash();
+  }
+});
 
-function openCategory(index){
+function openCategory(index, pushHash){
   const cat = catalog[index];
   document.getElementById('categoriesSection').classList.add('hidden');
   document.getElementById('cartSection').classList.add('hidden');
@@ -1299,13 +1407,8 @@ function openCategory(index){
 
     const sharedCats = {1:9001, 2:3001, 3:4001, 5:6001, 6:7001};
     let imgNum;
-    if(prod.name === 'Эрдафитиниб в капсулах'){
-      imgNum = 2010;
-    } else {
-      imgNum = sharedCats[index] !== undefined
-        ? sharedCats[index]
-        : ((index + 1) * 1000 + (idx + 1));
-    }
+    if(prod.name === 'Эрдафитиниб в капсулах') imgNum = 2010;
+    else imgNum = sharedCats[index] !== undefined ? sharedCats[index] : ((index + 1) * 1000 + (idx + 1));
     const imgFile = prod.photo ? prod.photo : ('img.' + imgNum + '.JPG');
 
     card.classList.add('no-model');
@@ -1317,14 +1420,13 @@ function openCategory(index){
       <span class="product-price">от ${prod.variants[0].price.toLocaleString()} ₽</span>
     `;
     card.onclick = () => {
-      const p = Object.assign({}, prod, {
-        type3d: 'none',
-        photo: imgFile
-      });
+      const p = Object.assign({}, prod, { type3d: 'none', photo: imgFile });
       openProduct(p);
+      if(pushHash !== false) location.hash = '#/product/' + index + '/' + idx;
     };
     grid.appendChild(card);
   });
+  if(pushHash !== false) location.hash = '#/category/' + index;
   window.scrollTo({top:0, behavior:'smooth'});
 }
 
@@ -1332,6 +1434,7 @@ function backToCategories(){
   document.getElementById('productsSection').classList.add('hidden');
   document.getElementById('cartSection').classList.add('hidden');
   document.getElementById('categoriesSection').classList.remove('hidden');
+  location.hash = '#/';
   window.scrollTo({top:0, behavior:'smooth'});
 }
 
@@ -1353,10 +1456,7 @@ function openProduct(prod){
   }
 
   const wrap = document.getElementById('modalModelWrap');
-  if(wrap){
-    wrap.innerHTML = '';
-    wrap.classList.remove('has-model');
-  }
+  if(wrap){ wrap.innerHTML = ''; wrap.classList.remove('has-model'); }
 
   const volumeButtons = document.getElementById('volumeButtons');
   volumeButtons.innerHTML = '';
@@ -1364,10 +1464,7 @@ function openProduct(prod){
     const btn = document.createElement('button');
     btn.className = 'choice-btn' + (i === 0 ? ' active' : '');
     btn.textContent = v.vol;
-    btn.onclick = () => {
-      currentVolume = i;
-      renderVolumeButtons();
-    };
+    btn.onclick = () => { currentVolume = i; renderVolumeButtons(); };
     volumeButtons.appendChild(btn);
   });
   updatePrice();
@@ -1389,16 +1486,9 @@ function updatePrice(){
 function addCurrentToCart(){
   const v = currentProduct.variants[currentVolume];
   const existing = cart.find(i => i.name === currentProduct.name && i.vol === v.vol);
-  if(existing){
-    existing.qty += 1;
-  } else {
-    cart.push({
-      name: currentProduct.name,
-      vol: v.vol,
-      price: v.price,
-      qty: 1
-    });
-  }
+  if(existing) existing.qty += 1;
+  else cart.push({ name: currentProduct.name, vol: v.vol, price: v.price, qty: 1 });
+  saveCart();
   updateCartCount();
   closeModal();
   openCart();
@@ -1448,7 +1538,6 @@ function renderCart(){
     `;
     list.appendChild(row);
   });
-
   totalEl.textContent = total.toLocaleString() + ' ₽';
 }
 
@@ -1456,12 +1545,14 @@ function changeQty(idx, delta){
   if(!cart[idx]) return;
   cart[idx].qty += delta;
   if(cart[idx].qty <= 0) cart.splice(idx,1);
+  saveCart();
   updateCartCount();
   renderCart();
 }
 
 function removeFromCart(idx){
   cart.splice(idx,1);
+  saveCart();
   updateCartCount();
   renderCart();
 }
@@ -1471,12 +1562,14 @@ function openCart(){
   document.getElementById('productsSection').classList.add('hidden');
   document.getElementById('cartSection').classList.remove('hidden');
   renderCart();
+  location.hash = '#/cart';
   window.scrollTo({top:0, behavior:'smooth'});
 }
 
 function backFromCart(){
   document.getElementById('cartSection').classList.add('hidden');
   document.getElementById('categoriesSection').classList.remove('hidden');
+  location.hash = '#/';
   window.scrollTo({top:0, behavior:'smooth'});
 }
 
@@ -1484,6 +1577,7 @@ function setPayment(type){
   selectedPayment = type;
   document.getElementById('payBank').classList.toggle('active', type === 'bank');
   document.getElementById('payCrypto').classList.toggle('active', type === 'crypto');
+  saveForm();
 }
 
 function setDelivery(type){
@@ -1493,18 +1587,19 @@ function setDelivery(type){
   document.getElementById('delWb').classList.toggle('active', type === 'wb');
   document.getElementById('delOzon').classList.toggle('active', type === 'ozon');
   const label = document.getElementById('addressLabel');
-  if(type === 'sdek'){
-    label.textContent = 'АДРЕС СДЭК';
-  } else if(type === 'post'){
-    label.textContent = 'АДРЕС ПОЧТЫ РОССИИ';
-  } else if(type === 'wb'){
-    label.textContent = 'АДРЕС ВАЙЛДБЕРРИЗ';
-  } else if(type === 'ozon'){
-    label.textContent = 'АДРЕС ОЗОН';
-  } else {
-    label.textContent = 'АДРЕС';
-  }
+  if(type === 'sdek') label.textContent = 'АДРЕС СДЭК';
+  else if(type === 'post') label.textContent = 'АДРЕС ПОЧТЫ РОССИИ';
+  else if(type === 'wb') label.textContent = 'АДРЕС ВАЙЛДБЕРРИЗ';
+  else if(type === 'ozon') label.textContent = 'АДРЕС ОЗОН';
+  else label.textContent = 'АДРЕС';
+  saveForm();
 }
+
+['inputName','inputPhone','inputCity','inputIndex','inputAddress'].forEach(function(id){
+  document.addEventListener('input', function(e){
+    if(e.target && e.target.id === id) saveForm();
+  });
+});
 
 function submitOrder(){
   const name = document.getElementById('inputName').value.trim();
